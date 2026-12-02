@@ -1,0 +1,10 @@
+/* Match the camera ecosystem while preserving each product page's shell. */
+.product-ecosystem.section{padding-block:64px}
+.product-ecosystem .section-label{font-size:12px;letter-spacing:1.8px;color:#647e91;gap:12px}
+.product-ecosystem .section-label::before{width:24px;height:2px}
+.product-ecosystem .ecosystem-grid{display:block}
+.product-ecosystem .camera-ecosystem-copy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:36px}
+.product-ecosystem .camera-ecosystem-copy article{border-top:2px solid #b4c9d9;padding-top:22px}
+.product-ecosystem .camera-ecosystem-copy h3{font-size:22px;margin-top:0}
+@media(min-width:1001px){body.product-compact main .product-ecosystem + :is(.sk-support,.net-benefits){padding-top:48px}}
+@media(max-width:700px){.product-ecosystem.section{padding-block:44px}.product-ecosystem .camera-ecosystem-copy{grid-template-columns:1fr;gap:24px}}

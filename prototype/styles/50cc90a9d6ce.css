@@ -1,0 +1,6 @@
+.event-block {
+    position: absolute !important;
+    right: 70px;
+    bottom: 80px;
+    z-index: 3;
+}

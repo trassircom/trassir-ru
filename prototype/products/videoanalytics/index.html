@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ru" class="videoanalytics-document" data-prototype="true">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Видеоаналитика TRASSIR: модули, цены, проверка на своём видео — версия без дизайна</title>
+<meta name="description" content="Видеоаналитика TRASSIR для охраны, магазинов, складов и производства. Проверка детекторов на своей записи в Live Demo.">
+<style>:root{
+  --font-main:"Montserrat",Arial,sans-serif;
+  --font-second:"Roboto",Arial,sans-serif;
+  --white:#FFFFFF;
+  --main-light:#EAF4FF;
+  --main-lighter:#F0F7FF;
+  --main-darkness:#104379;
+  --main-mid:#1F62A8;
+  --main-accent:#5897FB;
+  --main-pale:#BDDDFF;
+  --conv-light:#E43F41;
+  --conv-dark:#DB1719;
+  --neutral:#8D8D8D;
+  --neutral-dark:#313131;
+  --ink:#181818;
+  --line:#DCDCDC;
+  --footer:#E9F4FF;
+  --radius:5px;
+  --radius-lg:10px;
+  --shadow:0 4px 18px rgba(0,0,0,.08);
+  --header-h:76px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--font-second);font-size:15px;line-height:1.55}
+:is(img,.proto-media),svg{max-width:100%}
+:is(a:not(.proto-source-link):not(.proto-card-link),[data-prototype-card]){color:inherit}
+[hidden]{display:none!important}
+.container{max-width:1140px;margin:0 auto;padding:0 16px}
+section[id]{scroll-margin-top:calc(var(--header-h) + 12px)}
+.header{position:sticky;top:0;z-index:50;background:var(--white);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.header .container{height:var(--header-h);display:flex;align-items:center;gap:28px}
+.logo{display:block;width:156px;height:36px;flex-shrink:0}
+.menu-btn{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;font:500 14px var(--font-main);color:var(--ink);cursor:pointer}
+.menu-btn i{display:flex;flex-direction:column;justify-content:space-between;width:20px;height:14px}
+.menu-btn i b{display:block;height:2px;background:var(--main-darkness);border-radius:1px}
+.menu-btn i b:nth-child(2){width:70%}
+.menu-btn i b:nth-child(3){width:85%}
+.search{flex:1;max-width:430px;display:flex;align-items:center;border:1px solid var(--line);border-radius:var(--radius);height:42px;padding:0 12px;color:var(--neutral);font-size:13px;gap:8px}
+.search span{flex:1}
+.phone{font:500 14px var(--font-main);color:var(--ink);text-decoration:none;white-space:nowrap;margin-left:auto}
+.cabinet{display:flex;align-items:center;gap:8px;background:var(--main-light);color:var(--main-darkness);border-radius:var(--radius);padding:9px 16px;font:500 13px var(--font-main);text-decoration:none;white-space:nowrap}
+.crumbs{font-size:12px;color:var(--neutral);padding:14px 0 18px}
+.crumbs :is(a:not(.proto-source-link):not(.proto-card-link),[data-prototype-card]){color:var(--neutral);text-decoration:none}
+.crumbs span{margin:0 8px}
+.eyebrow{font:500 12px var(--font-main);letter-spacing:.42em;text-transform:uppercase;color:var(--neutral);margin:0 0 14px}
+.section-title{font:700 36px/1.11 var(--font-main);text-transform:uppercase;color:var(--main-darkness);margin:0 0 16px}
+.lead{font-size:16px;color:var(--neutral-dark);max-width:760px;margin:0 0 32px}
+.section{padding:72px 0}
+.section.tint{background:linear-gradient(180deg,var(--main-lighter) 0%,var(--white) 100%)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:12px 26px;border-radius:var(--radius);
+  font:500 14px var(--font-main);text-decoration:none;cursor:pointer;border:1px solid var(--conv-dark);background:var(--conv-dark);color:var(--white);transition:background .2s,border-color .2s}
+.btn:hover{background:var(--conv-light);border-color:var(--conv-light)}
+.btn svg{width:7px;height:12px;flex-shrink:0}
+.btn-empty{background:var(--white);color:var(--conv-dark)}
+.btn-empty:hover{background:#FFF3F3;color:var(--conv-dark);border-color:var(--conv-dark)}
+.btn-row{display:flex;flex-wrap:wrap;gap:14px}
+.hero .btn-row{flex-wrap:nowrap;align-items:stretch;gap:10px}
+.hero .btn-row .btn{min-width:0;min-height:50px;padding:12px 14px;font-size:13px;line-height:1.35;text-align:center}
+.hero .btn-row .btn svg{flex-shrink:0}
+.hero .btn-muted{background:#617889;border-color:#617889;color:var(--white)}
+.hero .btn-muted:hover{background:#4D6475;border-color:#4D6475}
+#how{--font-main:Arial,sans-serif;--font-second:Arial,sans-serif;font-family:Arial,sans-serif}
+.hero{border-radius:var(--radius-lg);overflow:hidden;position:relative;
+  background:
+    radial-gradient(80% 120% at 100% 0%,rgba(88,151,251,.30) 0%,transparent 60%),
+    linear-gradient(105deg,#F4F9FF 0%,var(--main-light) 45%,#D5E8FF 100%);
+  padding:56px 56px 52px;display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center}
+.hero .kicker{font:500 15px/1.4 var(--font-main);letter-spacing:.14em;color:var(--conv-dark);margin:0 0 16px}
+.hero .slogan{font:700 44px/1.1 var(--font-main);color:var(--main-darkness);margin:0 0 18px}
+.hero .sub{font-size:18px;line-height:1.5;color:var(--neutral-dark);margin:0 0 22px}
+.hero ul{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:10px}
+.hero li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:15px;color:var(--ink)}
+.hero li svg{width:20px;height:20px;margin-top:1px}
+.shot{position:relative}
+.frame{position:relative;aspect-ratio:16/10;border-radius:var(--radius-lg);overflow:hidden;background:#081726;box-shadow:0 14px 34px rgba(16,67,121,.28)}
+.frame-scene{position:absolute;inset:0;background:radial-gradient(120% 80% at 30% 0%,rgba(88,151,251,.18) 0%,transparent 60%),linear-gradient(180deg,#123150 0%,#0C2137 50%,#081726 100%)}
+.frame-scene.day{background:radial-gradient(120% 90% at 70% 0%,rgba(234,244,255,.30) 0%,transparent 60%),linear-gradient(180deg,#5D7088 0%,#4A5A6E 48%,#3B4757 100%)}
+.frame-grid{position:absolute;inset:0;opacity:.2;background-image:repeating-linear-gradient(90deg,rgba(189,221,255,.55) 0 1px,transparent 1px 78px),repeating-linear-gradient(0deg,rgba(189,221,255,.35) 0 1px,transparent 1px 54px);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 58%);mask-image:linear-gradient(180deg,transparent 0%,#000 58%)}
+.fence{position:absolute;left:0;right:0;top:40%;height:22%;border-top:2px solid rgba(189,221,255,.45);
+  background:repeating-linear-gradient(90deg,rgba(189,221,255,.28) 0 2px,transparent 2px 24px)}
+.frame-hud{position:absolute;left:13px;top:11px;font:500 11px var(--font-second);color:rgba(255,255,255,.88);letter-spacing:.02em}
+.frame-ts{position:absolute;right:13px;bottom:11px;font:400 11px var(--font-second);color:rgba(255,255,255,.66)}
+.zone{position:absolute;border:1.5px dashed rgba(189,221,255,.75);border-radius:4px;background:rgba(88,151,251,.10)}
+.zone-tag{position:absolute;left:7px;bottom:5px;font:600 10px var(--font-main);color:rgba(234,244,255,.92)}
+.bbox{position:absolute;border:2px solid #FF4D4F;border-radius:3px}
+.bbox-tag{position:absolute;left:-2px;bottom:100%;margin-bottom:4px;background:#FF4D4F;color:#fff;font:700 10px var(--font-main);padding:2px 6px;border-radius:3px;white-space:nowrap}
+.bbox svg{position:absolute;inset:6% 12%;width:76%;height:88%}
+.event{position:absolute;right:-22px;bottom:-36px;width:min(272px,62%);background:var(--white);border-radius:var(--radius-lg);box-shadow:0 12px 30px rgba(16,67,121,.22);padding:14px 16px}
+.event-kind{display:inline-block;font:600 11px var(--font-main);color:var(--white);background:var(--conv-dark);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.event b{display:block;font:600 14px/1.35 var(--font-main);color:var(--ink);margin-bottom:6px}
+.event p{margin:0;font-size:12.5px;color:var(--neutral-dark);line-height:1.5}
+.event .to{color:var(--main-mid);font-weight:500}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:34px;background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow)}
+.fact{padding:24px 26px}
+.fact + .fact{box-shadow:inset 1px 0 0 #E7EEF7}
+.fact-num{font:700 30px/1.1 var(--font-main);color:var(--main-darkness);margin-bottom:6px;white-space:nowrap}
+.fact-cap{font-size:13.5px;color:var(--neutral-dark);line-height:1.45}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.tab{flex-shrink:0;border:0;cursor:pointer;border-radius:var(--radius);padding:11px 18px;font:500 14px var(--font-main);background:var(--main-light);color:var(--main-darkness);transition:background .2s,color .2s}
+.tab:hover{background:#DCECFF}
+.tab[aria-selected="true"]{background:var(--main-darkness);color:var(--white)}
+.tab:focus-visible,.btn:focus-visible,.ind:focus-visible,summary:focus-visible{outline:2px solid var(--main-accent);outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px}
+.card{display:flex;flex-direction:column;background:linear-gradient(180deg,var(--main-light) 0%,#E1EEFF 100%);border-radius:var(--radius);padding:24px 24px 20px;min-height:100%}
+.card h3{font:600 17px/1.3 var(--font-main);color:var(--ink);margin:0 0 10px}
+.card p{margin:0 0 16px;font-size:14.5px;color:var(--neutral-dark)}
+.card .mod{margin-top:auto;padding-top:14px;box-shadow:inset 0 1px 0 rgba(16,67,121,.12);font:600 13px/1.45 var(--font-main);color:var(--main-darkness)}
+.card .mod .nm{display:block}
+.card .mod .pr{display:block;font:400 13px/1.45 var(--font-second);color:var(--neutral-dark)}
+.card .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.more{display:inline-flex;align-items:center;gap:8px;font:500 13px var(--font-main);color:var(--conv-dark);text-decoration:none}
+.more svg{width:6px;height:10px}
+.badge{display:inline-block;font:500 11px var(--font-main);color:var(--main-mid);background:var(--white);border:1px solid var(--main-pale);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;position:relative}
+.step{position:relative;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 18px 20px}
+.step-n{font:700 13px var(--font-main);color:var(--main-accent);letter-spacing:.06em;margin-bottom:12px}
+.step h3{font:600 15.5px/1.3 var(--font-main);color:var(--main-darkness);margin:0 0 8px}
+.step p{margin:0;font-size:13.5px;color:var(--neutral-dark);line-height:1.5}
+.step.hot h3{color:var(--conv-dark)}
+.step + .step::before{content:"";position:absolute;left:-12px;top:30px;width:10px;height:10px;border-top:2px solid var(--main-accent);border-right:2px solid var(--main-accent);transform:translateX(-2px) rotate(45deg)}
+.steps-note{margin:22px 0 0;font:500 15px var(--font-main);color:var(--main-darkness)}
+.where-title{font:600 18px var(--font-main);color:var(--ink);margin:46px 0 16px}
+.where{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.where-card{background:var(--main-light);border-radius:var(--radius);padding:22px 22px 20px;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.where-card svg{width:44px;height:44px}
+.where-card h4{font:600 16px var(--font-main);color:var(--main-darkness);margin:2px 0 6px}
+.where-card p{margin:0;font-size:14px;color:var(--neutral-dark)}
+.lines{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.line-card{display:flex;flex-direction:column;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.line-img{display:flex;align-items:center;justify-content:center;height:150px;padding:18px 22px;background:var(--white);box-shadow:inset 0 -1px 0 #E7EEF7}
+.line-img :is(img,.proto-media){max-width:100%;max-height:100%;object-fit:contain}
+.line-body{display:flex;flex-direction:column;gap:10px;padding:20px 22px 22px;flex:1}
+.line-body h4{font:600 17px/1.3 var(--font-main);color:var(--main-darkness);margin:0}
+.line-body p{margin:0;font-size:14px;color:var(--neutral-dark)}
+.line-body .line-va{color:var(--ink)}
+.line-body .more{margin-top:auto;padding-top:6px}
+.cam-note{margin:18px 0 0;font-size:14px;color:var(--neutral-dark);max-width:900px}
+.step.hot h3{color:var(--conv-dark)}
+.psim{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;margin-top:44px;background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:34px 36px}
+.psim h3{font:700 22px/1.25 var(--font-main);color:var(--main-darkness);margin:0 0 12px}
+.psim p{margin:0 0 12px;color:var(--neutral-dark)}
+.psim .psim-int{font-size:13.5px;margin-bottom:22px}
+.incident{background:var(--white);border-radius:var(--radius-lg);box-shadow:0 12px 30px rgba(16,67,121,.18);padding:16px 18px;border:1px solid #E7EEF7}
+.inc-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.inc-head .event-kind{margin:0}
+.inc-prio{font:600 11px var(--font-main);color:var(--conv-dark)}
+.incident b{display:block;font:600 15px/1.3 var(--font-main);color:var(--ink)}
+.inc-meta{margin:4px 0 10px!important;font-size:12.5px;color:var(--neutral)!important}
+.inc-video{position:relative;aspect-ratio:16/8;border-radius:6px;overflow:hidden;background:#081726}
+.inc-cam{position:absolute;left:8px;top:6px;font:500 10.5px var(--font-second);color:rgba(255,255,255,.85)}
+.inc-steps{margin:12px 0 6px;padding-left:20px;font-size:13px;color:var(--ink);display:grid;gap:4px}
+.inc-foot{margin:0!important;font-size:11.5px;color:var(--neutral)!important}
+.rec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin:46px 0 16px}
+.rec-head .where-title{margin:0 0 4px}
+.rec-lead{margin:0;font-size:14px;color:var(--neutral-dark)}
+.recs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.rec{display:flex;flex-direction:column;gap:6px;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px 18px;text-decoration:none;transition:transform .2s}
+.rec:hover{transform:translateY(-2px)}
+.rec-img{display:flex;align-items:center;justify-content:center;height:84px;margin-bottom:6px}
+.rec-img :is(img,.proto-media){max-height:100%;max-width:100%;object-fit:contain}
+.rec-name{font:600 15.5px var(--font-main);color:var(--main-darkness)}
+.rec-text{font-size:13.5px;line-height:1.45;color:var(--neutral-dark)}
+.ecos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:4px}
+.eco{display:flex;flex-direction:column;gap:8px;background:linear-gradient(160deg,var(--main-light) 0%,#DCEBFF 100%);border-radius:var(--radius);padding:20px 20px 22px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.eco:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.eco svg{width:40px;height:40px;fill:none;stroke:var(--main-darkness);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.eco svg .acc{stroke:var(--conv-dark)}
+.eco svg .dot{fill:var(--conv-dark);stroke:none}
+.eco-name{font:600 16px/1.3 var(--font-main);color:var(--main-darkness)}
+.eco-text{font-size:13.5px;line-height:1.45;color:var(--neutral-dark)}
+.eco-note{margin:20px 0 0;font-size:14px;color:var(--neutral-dark);max-width:900px}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.why-card{position:relative;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 22px 24px}
+.why-n{position:absolute;right:18px;top:16px;font:500 13px var(--font-main);color:#AAB7C6}
+.why-card h3{font:600 16.5px/1.3 var(--font-main);color:var(--ink);margin:0 0 10px;padding-right:26px}
+.why-card p{margin:0;font-size:14px;color:var(--neutral-dark)}
+.cases{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.case{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start}
+.case-num{font:700 46px/1 var(--font-main);color:var(--main-darkness);white-space:nowrap}
+.case-num small{display:block;font:500 12.5px/1.35 var(--font-second);color:var(--neutral-dark);margin-top:8px;max-width:130px;white-space:normal}
+.case h3{font:600 17px/1.3 var(--font-main);margin:0 0 4px}
+.case .who{font-size:13px;color:var(--neutral);margin:0 0 10px}
+.case p{margin:0 0 14px;font-size:14.5px;color:var(--neutral-dark)}
+.custom{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.custom p{font-size:16px;color:var(--neutral-dark);margin:0 0 26px}
+.spill{position:absolute;left:30%;top:56%;width:34%;height:24%}
+.demo{background:
+    radial-gradient(70% 120% at 100% 0%,rgba(88,151,251,.35) 0%,transparent 60%),
+    linear-gradient(120deg,#0E3A69 0%,var(--main-darkness) 55%,#1A4F8A 100%);color:var(--white);border-radius:var(--radius-lg);padding:56px}
+.demo .eyebrow{color:var(--main-pale)}
+.demo .section-title{color:var(--white)}
+.demo .demo-lead{color:#E6F0FF;margin:0}
+.demo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:30px 0 28px}
+.demo-step{background:rgba(255,255,255,.08);border:1px solid rgba(189,221,255,.22);border-radius:var(--radius);padding:22px}
+.demo-step .step-n{color:var(--main-pale)}
+.demo-step p{margin:0;font-size:15px;color:#E6F0FF}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:0;list-style:none}
+.chips li{font-size:13px;color:#E6F0FF}
+.detector-chip{position:relative;display:block;cursor:pointer}
+.detector-chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.detector-chip span{display:flex;align-items:center;gap:8px;min-height:40px;border:1px solid rgba(189,221,255,.45);border-radius:999px;padding:8px 12px;transition:background .2s,color .2s,border-color .2s}
+.detector-chip span::before{content:"";display:block;flex:0 0 14px;width:14px;height:14px;border:1px solid currentColor;border-radius:3px;text-align:center;font:700 12px/12px Arial,sans-serif}
+.detector-chip:hover span{background:rgba(255,255,255,.12);border-color:var(--main-pale)}
+.detector-chip input:checked + span{background:var(--main-light);border-color:var(--main-light);color:var(--main-darkness)}
+.detector-chip input:checked + span::before{content:"✓";background:var(--main-darkness);border-color:var(--main-darkness);color:var(--white)}
+.detector-chip input:focus-visible + span{outline:3px solid var(--white);outline-offset:3px}
+.inds{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.ind{display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:118px;background:linear-gradient(160deg,var(--main-light) 0%,#D3E7FF 100%);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--main-darkness);font:600 14px/1.35 var(--font-main);transition:transform .2s,box-shadow .2s}
+.ind:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.ind svg{width:22px;height:22px;align-self:flex-end}
+.partners{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:34px 40px}
+.partners h3{font:700 22px var(--font-main);color:var(--main-darkness);margin:0 0 8px}
+.partners p{margin:0;color:var(--neutral-dark);max-width:700px}
+.faq{max-width:900px}
+.faq details{border-bottom:1px solid #E3E9F1}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;font:600 16.5px/1.35 var(--font-main);color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pm{position:relative;width:16px;height:16px;flex-shrink:0}
+.faq summary .pm::before,.faq summary .pm::after{content:"";position:absolute;left:0;top:7px;width:16px;height:2px;background:var(--conv-dark);transition:transform .2s}
+.faq summary .pm::after{transform:rotate(90deg)}
+.faq details[open] summary .pm::after{transform:rotate(0)}
+.faq details p{margin:0 0 20px;color:var(--neutral-dark);max-width:780px}
+.form-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.form-wrap .lead{margin-bottom:0}
+form{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:32px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fgrid .full{grid-column:1/-1}
+label.f{display:block;font:500 12.5px var(--font-main);color:var(--neutral-dark);margin-bottom:6px}
+label.f em{font-style:normal;color:var(--conv-dark)}
+input[type=text],input[type=tel],input[type=email],input[type=number],select,textarea{width:100%;font:400 15px var(--font-second);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);padding:11px 12px;background:var(--white)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--main-accent);box-shadow:0 0 0 3px rgba(88,151,251,.18)}
+textarea{min-height:84px;resize:vertical}
+.consent{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start;font-size:13px;color:var(--neutral-dark);margin:18px 0 22px}
+.consent input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--main-darkness)}
+.consent :is(a:not(.proto-source-link):not(.proto-card-link),[data-prototype-card]){color:var(--main-mid)}
+.err{color:var(--conv-dark);font-size:13px;margin:-10px 0 14px}
+.ok{background:var(--main-light);border-radius:var(--radius);padding:22px;font:600 16px var(--font-main);color:var(--main-darkness)}
+.footer{background:var(--footer);margin-top:80px;padding:44px 0 28px;font-size:13.5px;color:var(--neutral-dark)}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:28px}
+.footer h5{font:600 14px var(--font-main);color:var(--main-darkness);margin:0 0 12px}
+.footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.footer :is(a:not(.proto-source-link):not(.proto-card-link),[data-prototype-card]){text-decoration:none}
+.footer .copy{margin-top:30px;padding-top:18px;box-shadow:inset 0 1px 0 rgba(16,67,121,.12);font-size:12px;color:var(--neutral)}
+@media  (max-width:1080px){.steps{grid-template-columns:repeat(3,1fr)}
+.step + .step::before{display:none}
+.why{grid-template-columns:repeat(2,1fr)}
+.inds{grid-template-columns:repeat(3,1fr)}
+.search{display:none}}
+@media  (max-width:900px){:root{--header-h:60px}
+.hero{grid-template-columns:1fr;padding:36px 24px 56px}
+.hero .slogan{font-size:34px}
+.event{right:10px;bottom:-34px}
+.where{grid-template-columns:1fr}
+.psim{grid-template-columns:1fr;padding:26px 22px;gap:26px}
+.recs{grid-template-columns:repeat(2,1fr)}
+.ecos{grid-template-columns:repeat(2,1fr)}
+.lines{grid-template-columns:1fr}
+.cases{grid-template-columns:1fr}
+.custom{grid-template-columns:1fr;gap:30px}
+.demo{padding:36px 24px}
+.demo-grid{grid-template-columns:1fr}
+.partners{grid-template-columns:1fr;padding:28px 24px}
+.form-wrap{grid-template-columns:1fr;gap:26px}
+.footer-grid{grid-template-columns:1fr 1fr}
+.cabinet span{display:none}}
+@media  (max-width:600px){body{font-size:14.5px}
+.header .container{gap:16px}
+.logo{width:124px;height:29px}
+.phone{font-size:13px}
+.cabinet{padding:9px 10px}
+.menu-btn span{display:none}
+.section{padding:52px 0}
+.section-title{font-size:24px}
+.eyebrow{letter-spacing:.3em}
+.hero{padding:30px 18px 52px}
+.hero .slogan{font-size:28px}
+.hero .kicker{font-size:13px;letter-spacing:.1em}
+.hero .sub{font-size:16px}
+.btn-row .btn{width:100%}
+.event{position:relative;right:auto;bottom:auto;width:auto;margin:-28px 10px 0}
+.facts{grid-template-columns:1fr}
+.fact{padding:16px 18px}
+.fact + .fact{box-shadow:inset 0 1px 0 #E7EEF7}
+.fact-num{font-size:22px;white-space:normal}
+.tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-right:-16px;padding-right:16px;scrollbar-width:thin}
+.steps{grid-template-columns:1fr}
+.why{grid-template-columns:1fr}
+.recs{grid-template-columns:repeat(2,1fr);gap:12px}
+.rec{padding:12px 12px 14px}
+.rec-img{height:56px}
+.rec-name{font-size:14px}
+.rec-text{font-size:12.5px}
+.ecos{grid-template-columns:1fr}
+.case{grid-template-columns:1fr;gap:12px;padding:22px}
+.case-num small{max-width:none}
+.inds{grid-template-columns:repeat(2,1fr)}
+.ind{min-height:104px;font-size:13px}
+form{padding:22px 18px}
+.fgrid{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr}}
+@media  (prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+*{transition:none!important}}
+.steps{list-style:none;margin:0;padding:0}
+.why,.cases,.inds{margin-top:28px}
+.faq{margin-top:18px}
+.case-more{display:flex;flex-direction:column;justify-content:space-between;gap:18px;background:linear-gradient(160deg,var(--main-light) 0%,#D3E7FF 100%);border-radius:var(--radius);padding:28px;text-decoration:none;color:var(--main-darkness);font:600 18px/1.3 var(--font-main)}
+.case-more .more{align-self:flex-start}
+.case-more-sub{display:block;margin-top:10px;font:400 14.5px/1.5 var(--font-second);color:var(--neutral-dark)}
+.hint{margin:-4px 0 0;font-size:12.5px;color:var(--neutral)}
+.policy{margin:-10px 0 18px 30px;font-size:13px}
+.policy :is(a:not(.proto-source-link):not(.proto-card-link),[data-prototype-card]){color:var(--main-mid)}
+.req{font-style:normal;color:var(--conv-dark)}
+.footer-phone{margin:14px 0 0}</style>
+<link rel="stylesheet" href="../../styles/f64c1f36fb5f.css"><link rel="stylesheet" href="../../styles/96f4eb3582a4.css"><link rel="stylesheet" href="../../styles/7218529682c3.css"><link rel="stylesheet" href="../../styles/d835a605634f.css">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles/1986197f902c.css"><script src="../../../ui/videoanalytics-navigation.js" defer> </script><link rel="stylesheet" href="../../styles/6f3ef642f39f.css"><link rel="stylesheet" href="../../styles/eaf869db0dd9.css"><link rel="stylesheet" href="../../styles/0c5a7ef8404b.css"><link rel="stylesheet" href="../../styles/7bc439d988ad.css"><meta name="robots" content="noindex,follow"><link rel="stylesheet" href="../../../ui/prototype.css"><link rel="stylesheet" href="../../../ui/section-spacing.css"></head>
+<body class="videoanalytics-page product-compact">
+
+<header class="demo-header" id="site-header"><div class="tr-header-inner">
+      <a class="tr-logo" href="../../index.html" aria-label="TRASSIR — главная"><span class=" proto-media proto-mini" data-image-source="/assets/59a93c426d7fa3afa5f2.svg" data-image-index="1" title="Логотип TRASSIR · Другой сайт — TRASSIR · Подробнее в списке изображений внизу страницы" aria-label="Логотип TRASSIR">TRASSIR</span></a>
+      <nav class="tr-utility" aria-label="Поддержка и контакты">
+        <a href="https://support.trassir.com/servicedesk/customer/portals">Поддержка</a>
+        <a href="https://trassir.ru/support/soft/">Скачать ПО TRASSIR</a>
+        <a class="tr-phone" href="tel:+74951330461">+7 (495) 133-04-61</a>
+        <span class="tr-search" role="img" aria-label="Поиск"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg></span>
+      </nav>
+      <nav class="tr-primary" aria-label="Главное меню"><ul class="tr-primary-list"><li class="tr-nav-item"><button class="tr-nav-trigger" id="tr-trigger-products" type="button" aria-expanded="false" aria-controls="tr-panel-products"><span>Продукты</span><svg viewbox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="m4 6 4 4 4-4"></path></svg></button><div class="tr-dropdown tr-dropdown--products" id="tr-panel-products" aria-labelledby="tr-trigger-products" hidden="hidden"><div class="tr-dropdown-group"><p class="tr-dropdown-title">Оборудование для видеонаблюдения</p><ul class="tr-dropdown-links"><li><a href="../cameras/index.html">Камеры</a></li><li><a href="../recorders/index.html">Регистраторы</a></li><li><a href="../skud/index.html">СКУД</a></li><li><a href="../network/index.html">Сетевое оборудование</a></li></ul></div><div class="tr-dropdown-group"><p class="tr-dropdown-title">Программное обеспечение</p><ul class="tr-dropdown-links"><li><a href="../vms/index.html">Система управления видеонаблюдением (VMS)</a></li><li><a href="../cms/index.html">Мониторинг систем видеонаблюдения (CMS)</a></li><li><a href="../psim/index.html">Центр управления тревогами (PSIM)</a></li><li><a href="index.html" aria-current="page">Видеоаналитика</a></li><li><a href="../cloud/index.html">Облачные технологии</a></li></ul></div></div></li><li class="tr-nav-item"><button class="tr-nav-trigger" id="tr-trigger-solutions" type="button" aria-expanded="false" aria-controls="tr-panel-solutions"><span>Решения</span><svg viewbox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="m4 6 4 4 4-4"></path></svg></button><div class="tr-dropdown tr-dropdown--solutions" id="tr-panel-solutions" aria-labelledby="tr-trigger-solutions" hidden="hidden"><div class="tr-dropdown-group"><ul class="tr-dropdown-links"><li><a href="../../decision/videoanalitika-dlya-roznichnoy-torgovli/index.html">Розничная торговля</a></li><li><a href="../../decision/videoanalitika-dlya-skladskoy-logistiki/index.html">Склады и логистика</a></li><li><a href="../../decision/videoanalitika-dlya-gostinichnogo-biznesa/index.html">Гостиничный бизнес</a></li><li><a href="../../decision/videoanalitika-dlya-predpriyatiy-i-promyshlennykh-obektov/index.html">Промышленность и производство</a></li><li><a href="../../decision/videoanalitika-dlya-restoranov-i-kafe/index.html">Рестораны и кафе</a></li><li><a href="../../decision/videoanalitika-dlya-bankov-i-finansovogo-sektora/index.html">Банки и финансовые организации</a></li><li><a href="../../decision/dlya-torgovykh-tsentrov/index.html">Торговые центры</a></li><li><a href="../../decision/videoanalitika-dlya-gosudarstvennykh-munitsipalnykh-obrazovatelnykh-kulturnykh-sportivnykh-i-meditsi/index.html">Государственные учреждения</a></li></ul></div></div></li><li class="tr-nav-item"><button class="tr-nav-trigger" id="tr-trigger-partners" type="button" aria-expanded="false" aria-controls="tr-panel-partners"><span>Партнерам</span><svg viewbox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="m4 6 4 4 4-4"></path></svg></button><div class="tr-dropdown tr-dropdown--partners" id="tr-panel-partners" aria-labelledby="tr-trigger-partners" hidden="hidden"><div class="tr-dropdown-group"><ul class="tr-dropdown-links"><li><a href="../../partners/partnership-program/index.html">Партнерская программа</a></li><li><a href="../../services/uslugi-dlya-proektnykh-organizatsiy/index.html">Проектным организациям</a></li><li><a href="../../training_center/index.html">Центр обучения TRASSIR</a></li></ul></div></div></li><li class="tr-nav-item"><button class="tr-nav-trigger" id="tr-trigger-company" type="button" aria-expanded="false" aria-controls="tr-panel-company"><span>О компании</span><svg viewbox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="m4 6 4 4 4-4"></path></svg></button><div class="tr-dropdown tr-dropdown--company" id="tr-panel-company" aria-labelledby="tr-trigger-company" hidden="hidden"><div class="tr-dropdown-group"><ul class="tr-dropdown-links"><li><a href="../../about/index.html">О компании</a></li><li><a href="../../about/production/index.html">Собственное производство</a></li><li><span class="demo-disabled" aria-disabled="true" title="Страница будет добавлена позже">Контакты</span></li><li><span class="demo-disabled" aria-disabled="true" title="Страница будет добавлена позже">Новости</span></li><li><span class="demo-disabled" aria-disabled="true" title="Страница будет добавлена позже">Маркетинговые материалы</span></li></ul></div></div></li><li class="tr-nav-action"><a class="tr-buy" href="https://www.dssl.ru/">Купить на DSSL</a></li><li class="tr-nav-action"><button class="tr-demo" type="button" aria-disabled="true">Заказать демо</button></li></ul></nav>
+    </div></header><svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo-trassir" viewbox="0 0 156 36">
+    <path d="M151.424 23.9578H151.408C150.057 23.9609 148.966 25.0542 148.969 26.3978C148.972 27.7413 150.072 28.8254 151.424 28.8223C152.775 28.8192 153.866 27.7259 153.862 26.3823C153.856 25.045 152.769 23.9609 151.424 23.9578ZM151.424 28.5227C150.262 28.5258 149.314 27.5931 149.311 26.4379C149.308 25.2828 150.246 24.3408 151.408 24.3377H151.424C152.586 24.3377 153.53 25.2766 153.53 26.4317C153.53 27.5869 152.586 28.5227 151.424 28.5227Z" fill="#104379"></path>
+    <path d="M152.294 27.0032C152.238 26.5924 152.076 26.3732 151.834 26.3268V26.3083C152.151 26.2403 152.374 25.9593 152.374 25.6381C152.393 25.4188 152.3 25.2026 152.126 25.0667C151.868 24.9092 151.567 24.8381 151.262 24.8598C151.001 24.8628 150.74 24.8845 150.482 24.9246V27.6827H150.923V26.4936H151.231C151.517 26.4504 151.784 26.648 151.824 26.9322C151.828 26.9507 151.828 26.9692 151.831 26.9878C151.852 27.2318 151.915 27.4696 152.014 27.692H152.477C152.381 27.4727 152.318 27.241 152.294 27.0032ZM151.234 26.157H150.914V25.2242C151.02 25.2057 151.125 25.1995 151.234 25.1995C151.731 25.1995 151.908 25.4466 151.908 25.6937C151.908 26.0334 151.598 26.1662 151.234 26.1662" fill="#104379"></path>
+    <path d="M98.7722 9.5156C94.084 9.5156 90.3465 12.3324 89.6195 16.3352C88.9639 20.0755 91.7166 23.0622 95.8766 23.0622H102.771C105.405 23.0622 106.772 24.1617 106.443 25.9994C106.173 27.5221 104.548 28.6217 102.6 28.6217H88.2276C88.7433 27.7661 89.0975 26.8241 89.2746 25.8419C90.0171 21.6754 87.5224 19.0223 82.9056 19.0223H75.325C73.6318 19.0223 72.3952 17.7622 72.6562 16.3136C73.0197 14.7971 74.3743 13.7223 75.9432 13.7037H86.4008C90.0047 13.7037 90.6137 9.49707 90.6137 9.49707H74.8372C70.1521 9.49707 66.4115 12.3139 65.6969 16.3167C65.029 20.0693 67.7847 23.0436 71.9447 23.0436H78.8388C81.4703 23.0436 82.8342 24.1432 82.5142 25.9809C82.2439 27.5036 80.6128 28.6031 78.671 28.6031H65.6472L60.7726 9.5156H55.0467C55.0467 9.5156 52.9341 13.0459 51.6292 15.143C48.5379 20.0817 52.089 23.3865 52.1387 23.4452H46.8509L43.2874 29.5081L40.1464 23.4235C43.9212 22.6514 46.5899 20.0632 47.2051 16.6039C47.9041 12.7154 45.4466 9.51251 41.706 9.51251H5.53636C1.94177 9.5156 1.33594 13.7006 1.33594 13.7006H11.9457L8.5562 32.8067C8.5562 32.8067 13.8689 33.3132 14.9438 27.2472C15.6864 22.9819 17.3392 13.713 17.3392 13.713H36.4462C39.205 13.713 40.7212 14.8743 40.3825 16.7769C40.0594 18.6208 37.8691 20.128 35.4271 20.128H27.0573C23.1707 20.1311 22.0585 24.0258 22.0585 24.0258L20.4988 32.8098H25.9016L27.4892 23.8559H33.9607L38.4221 32.8098H47.1492L50.2063 27.5128H59.8188L60.8316 32.8098H104.74C108.872 32.8098 112.495 29.8046 113.197 25.8296C113.94 21.663 111.464 19.0099 106.831 19.0099H99.2631C97.5729 19.0099 96.3271 17.7498 96.5881 16.3012C96.7403 15.4272 97.4425 14.6149 98.5702 14.0836C98.9679 13.8582 99.4122 13.7284 99.872 13.7037H118.314L114.931 32.8036C114.931 32.8036 119.607 33.2515 121.073 28.2726C121.129 27.9978 121.185 27.729 121.231 27.4387L124.41 9.5156H98.7722ZM52.1512 23.4544L57.0196 15.2975L58.7532 23.4421L52.1512 23.4544Z" fill="#104379"></path>
+    <path d="M149.584 11.9H126.389L126.084 13.6235H149.28L149.584 11.9ZM147.758 9.51562H126.814L126.507 11.2391H147.45L147.758 9.51562ZM143.029 14.2999L142.728 16.0233H151.101L151.405 14.2999H143.029ZM145.629 21.4963H124.689L124.379 23.2197H145.322L145.629 21.4963ZM142.296 18.4262H150.672L150.982 16.7028H142.606L142.296 18.4262ZM148.304 19.0995H126.774L126.47 20.823H148L148.304 19.0995ZM142.877 23.893H136.719L136.415 25.6165H142.575L142.877 23.893ZM123.953 25.6165H129.26L129.57 23.893H124.258L123.953 25.6165ZM144.707 26.2836H138.537L138.229 28.0071H144.402L144.707 26.2836ZM146.527 28.6866H140.366L140.065 30.41H146.232L146.527 28.6866ZM141.886 32.8098H148.056L148.354 31.0864H142.193L141.886 32.8098ZM122.682 32.8098H127.992L128.306 31.0864H122.99L122.682 32.8098ZM123.108 30.4131H128.424L128.728 28.6896H123.409L123.108 30.4131ZM123.829 26.3269L123.537 28.0132H128.853L129.154 26.2898H124.466L123.829 26.3269Z" fill="#DB1719"></path>
+    <path d="M120.017 1.51002L119.01 7.18995H124.227L124.279 6.88726C125.32 1.02511 120.017 1.51002 120.017 1.51002Z" fill="#104379"></path>
+  </symbol>
+  <symbol id="chev" viewbox="0 0 7 12"><path d="M1 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></symbol>
+  <symbol id="check" viewbox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#104379"></circle><path d="M6 10.3l2.6 2.6L14 7.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></symbol>
+  <symbol id="arrow" viewbox="0 0 22 22"><path d="M4 11h13M12 6l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></symbol>
+  <symbol id="person" viewbox="0 0 40 90"><circle cx="20" cy="11" r="8" fill="rgba(234,244,255,.78)"></circle><path d="M8 26c0-4 4-7 12-7s12 3 12 7v26h-5v34h-6V58h-2v28h-6V52H8z" fill="rgba(234,244,255,.62)"></path></symbol>
+</svg>
+
+<main>
+  <div class="container">
+    <nav class="crumbs" aria-label="Навигационная цепочка"><a href="../../index.html">Главная</a><span>›</span>Видеоаналитика</nav>
+
+    <!-- 1. Первый экран -->
+    <section class="hero" aria-labelledby="h1" data-site-block="">
+      <div>
+        <h1 id="h1" class="kicker">Видеоаналитика TRASSIR</h1>
+        <p class="slogan">Автоматизация контроля и безопасности бизнеса</p>
+        <p class="sub">TRASSIR следит за территорией, производством, магазином и складом и сообщает о нарушениях.</p>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#check"></use></svg><span>Работает с уже установленными камерами: аналитику включают в видеорегистраторе или на сервере TRASSIR</span></li>
+          <li><svg aria-hidden="true"><use href="#check"></use></svg><span>Сигнал приходит на экран оператора, в Telegram или на почту, а система сама включает сирену или открывает шлагбаум</span></li>
+          <li><svg aria-hidden="true"><use href="#check"></use></svg><span>Видео связано с кассой, складской программой и системой контроля доступа</span></li>
+          <li><svg aria-hidden="true"><use href="#check"></use></svg><span>Видеонаблюдение, контроль доступа и охранно-пожарная сигнализация — в одном окне TRASSIR PSIM</span></li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn" href="https://trassir.ru/live-demo/" target="_blank" rel="noopener">Проверить на своём видео<svg aria-hidden="true"><use href="#chev"></use></svg></a>
+          <a class="btn btn-muted" href="#form">Подобрать модули<svg aria-hidden="true"><use href="#chev"></use></svg></a>
+        </div>
+      </div>
+      <div class="shot" role="img" aria-label="Схема: камера периметра, детектор нашёл человека в зоне и отправил тревогу оператору">
+        <div class="frame">
+          <div class="frame-scene"></div>
+          <div class="frame-grid"></div>
+          <div class="fence"></div>
+          <div class="frame-hud">Камера 7 · Периметр</div>
+          <div class="zone" style="left:4%;top:58%;width:46%;height:34%"><span class="zone-tag">Периметр, северный участок</span></div>
+          <div class="bbox" style="left:20%;top:34%;width:10%;height:46%"><span class="bbox-tag">Человек</span><svg viewbox="0 0 40 90" preserveaspectratio="xMidYMax meet" aria-hidden="true"><use href="#person"></use></svg></div>
+          <div class="frame-ts">08.10.2026  19:26:37</div>
+        </div>
+        <div class="event">
+          <span class="event-kind">Сигнал</span>
+          <b>Человек в зоне «Периметр, северный участок»</b>
+          <p>19:26 · Neuro Detector · кадр приложен</p>
+          <p class="to">Отправлено: экран оператора, Telegram</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 3. Что можно контролировать -->
+  <section class="section" id="tasks" aria-labelledby="tasks-t" data-site-block="">
+    <div class="container" data-site-inner="">
+      <p class="eyebrow">для бизнеса</p>
+      <h2 class="section-title" id="tasks-t">Продукты под ваши задачи</h2>
+
+      <div class="tabs" role="tablist" aria-label="Задачи по направлениям">
+        <button class="tab" role="tab" id="t-sec" aria-controls="p-sec" aria-selected="true">Охрана территории</button>
+        <button class="tab" role="tab" id="t-fire" aria-controls="p-fire" aria-selected="false" tabindex="-1">Пожар и происшествия</button>
+        <button class="tab" role="tab" id="t-car" aria-controls="p-car" aria-selected="false" tabindex="-1">Транспорт и въезд</button>
+        <button class="tab" role="tab" id="t-hse" aria-controls="p-hse" aria-selected="false" tabindex="-1">Охрана труда и рабочие места</button>
+        <button class="tab" role="tab" id="t-ret" aria-controls="p-ret" aria-selected="false" tabindex="-1">Магазин</button>
+        <button class="tab" role="tab" id="t-wh" aria-controls="p-wh" aria-selected="false" tabindex="-1">Склад и производство</button>
+        <button class="tab" role="tab" id="t-arc" aria-controls="p-arc" aria-selected="false" tabindex="-1">Поиск в видеоархиве</button>
+      </div>
+
+      <div class="cards" role="tabpanel" id="p-sec" aria-labelledby="t-sec">
+        <article class="card">
+          <h3>Сигнал о человеке или машине в охраняемой зоне</h3>
+          <p>Neuro Detector сообщает оператору, когда в охраняемой зоне появился человек или транспорт. Следить за всеми камерами подряд не нужно. Модуль работает на сервере TRASSIR NeuroStation.</p>
+          <div class="mod"><span class="nm">TRASSIR Neuro Detector</span></div>
+          <div class="foot"><a class="more stub" href="#">Подробнее<svg aria-hidden="true"><use href="#chev"></use></svg></a></div>
+        </article>
+        <article class="card">
+          <h3>Сигнал о вторжении — прямо в видеорегистраторе</h3>
+          <p>Детектор вторжения уже встроен в видеорегистраторы TRASSIR серии 4 (MiniNVR и Duo), отдельный сервер не нужен. Детектор замечает людей и машины в помещении на расстоянии до 15 метров. Нужна освещённость от 200 люкс.</p>
+          <div class="mod"><span class="nm">Детектор вторжения</span><span class="pr">входит в программу видеорегистратора</span></div>
+          <div class="foot"><a class="more stub" href="#">Подробнее<svg aria-hidden="true"><use href="#chev"></use></svg></a></div>
+        </article>
+        <article class="card">
+          <h3>Охрана большой территории на расстоянии до 30 метров</h3>
+          <p>Детектор вторжения ПРО замечает людей и машины на расстоянии до 30 метров, даже если их частично закрывают другие предметы. Нужна освещённость от 100 люкс. Подсчёт людей и машин и отслеживание их движения входят в лицензию. Детектор работает на сервере с операционной системой TRASSIR OS 2.0 и видеокартой NVIDIA.</p>
+          <div class="mod"><span class="nm">Детектор вторжения ПРО</span></div>
+          <div class="foot"><a class="more stub" href="#">Подробнее<svg aria-hidden="true"><use href="#chev"></use></svg></a></div>
+        </article>
+        <article class="card">
+          <h3>Поворотная камера сама следит за нарушителем</h3>
+          <p>В модуле ActiveDome+ Neuro обзорная камера замечает нарушителя, а поворотная сама наводится на него и следит за его движением. Оператор видит нарушителя крупным планом и не управляет камерой вручную.</p>
+          <div class="mod"><span class="nm">TRASSIR ActiveDome+ Neuro PTZ</span><span class="pr">лицензия на пару камер: обзорную и поворотную</span></div>
+          <div class="foot"><a class="more stub" href="#">Подробнее<svg aria-hidden="true"><use href="#chev"></use></svg></a></div>
+        </article>
+        <article class="card">
+          <h3>Сигнал об оставленной без присмотра вещи</h3>
+          <p>Left Object Detector замечает сумки и другие вещи, оставленные без присмотра, и сообщает оператору. Пригодится на вокзале, в торговом центре, на проходной.</p>
+          <div class="mod"><span class="nm">TRASSIR Left Object Detector</span></div>
+          <div class="foot"><a class="more stub" href="#">Подробнее<svg aria-hidden="true"><use href="#chev"></use></svg></a></div>
+        </article>
+        <article class="card">
+          <h3>Сигнал о движении в запрещённую сторону</h3>
+          <p>Direction Detector замечает человека, автомобиль или велосипед, который движется в запрещённую сторону: на выезде, в проходе, по внутренней дороге предприятия.</p>
+          <div class="mod"><span class="nm">TRASSIR Direction Detector</span></div>
+          <div class="foot"><a class="more stub" href="#">Подробнее<svg aria-hidden="true"><use href="#chev"></use></svg></a></div>
+        </article>
+        <article class="card">
+          <h3>Оператор узнает, если камеру закрыли или повернули</h3>
+          <p>Sabotage Detector сообщает, если объектив закрыли или ослепили ярким светом, камеру повернули, изображение стало размытым или пропала связь с камерой. Camera Image Quality Indicator напоминает почистить уличную камеру, когда объектив загрязнился или его затянуло паутиной.</p>
+          <div class="mod"><span class="nm">TRASSIR Sabotage Detector</span><span class="nm">TRASSIR Camera Image Quality Indicator</span></div>
+          <div class="foot"><a class="more stub" href="#">Подробнее<svg aria-hidden="true"><use href="#chev"></use></svg></a></div>
+        </article>
+      </div>
+
+      <div class="cards" role="tabpanel" id="p-fire" aria-labelledby="t-fire" hidden>
+        <article class="card">
+          <h3>Сигнал об огне и дыме на открытой площадке</h3>
+          <p>Fire and Smoke Detector находит пламя и дым в кадре, в том числе на открытых площадках, где пожарные датчики для помещений не ставят. По сигналу система может включить сирену, вывести сигнал на экран оператора или подать команду другому устройству. Видеодетектор дополняет пожарную сигнализацию и не заменяет её. Есть и простой бесплатный модуль Fire &amp; Smoke — он тоже находит огонь и дым.</p>
+          <div class="mod"><span class="nm">TRASSIR Fire and Smoke Detector</span><span class="nm">TRASSIR Fire &amp; Smoke</span></div>
+          <div class="foot"><a class="more" href="https://trassir.ru/products/programmnoe_obespechenie_trassir/NEURO_FIRE_SMOKE_DETECTOR/" target="_blank" rel="noopener">Подробнее<svg aria-hidden="true"><use href="#chev"></use></svg></a></div>
+        </article>
+        <article class="card">
+          <h3>Сигнал, если человек лежит на полу</h3>
+          <p>Pose Detector определяет позу человека в кадре и сообщает оператору, если человек лежит: например, упал на складе или в цехе.</p>
+          <div class="mod"><span class="nm">TRASSIR Pose Detector</span></div>
+          <div class="foot"><a class="more stub" href="#">Подробнее<svg aria-hidden="true"><use href="#chev"></use></svg></a></div>
+        </article>
+        <article class="card">
+          <h3>Сигнал, когда людей в зоне больше допустимого</h3>
+          <p>Crowd Detector считает людей в выбранной зоне и сообщает, когда их больше заданного числа: в цехе, на проходной, в общественном месте.</p>
+          <div class="mod"><span class="nm">TRASSIR Crowd Detector</span></div>
+          <div class="foot"><a class="more stub" href="#">Подробнее<svg aria-hidden="true"><use href="#chev"></use></svg></a></div>
+        </article>
+      </div>
+
+      <div class="cards" role="tabpanel" id="p-car" aria-labelledby="t-car" hidden>
+        <article class="card">
+          <h3>Шлагбаум открывается по номеру автомобиля</h3>
+          <p>AutoTRASSIR распознаёт номер автомобиля. По номеру TRASSIR может открыть шлагбаум или передать данные в систему контроля доступа. Номера и кадры сохраняются в журнале. На въезд и на выезд нужно по отдельной камере распознавания.</p>
+          <div class="mod"><span class="nm">AutoTRASSIR-30</span><span class="pr">для машин на скорости до 30 км/ч</span><span class="nm">AutoTRASSIR-200</span><span class="pr">для машин на скорости до 200 км/ч</span></div>
+          <div class="foot"><a class="more stub" href="#">Подробнее<svg aria-hidden="true"><use href="#chev"></use></svg></a></div>
+        </article>
+        <article class="card">
+          <h3>Номера распознаёт камера — сервер почти не нагружается</h3>
+          <p>Если камера Hikvision, Dahua или другого производителя умеет сама распознавать номера, TRASSIR получает от неё готовый номер. Нагрузка на сервер почти не растёт, поэтому к нему можно подключить больше таких камер.</p>
+          <div class="mod"><span class="nm">AutoTRASSIR HW</span><span class="pr">список поддерживаемых камер уточняйте у менеджера</span></div>
+          <div class="foot"><a class="more stub" href="#">Подробнее<svg aria-hidden="true"><use href="#chev"></use></svg></a></div>
+        </article>
+        <article class="card">
+          <h3>Сколько машин на парковке и как долго каждая стоит</h3>
+          <p>AutoTRASSIR-30 Parking считает машины на парковке и показывает, сколько времени простояла каждая.</p>
+          <div class="mod"><span class="nm">AutoTRASSIR-30 Parking</span><span class="pr">нужен AutoTRASSIR-30 не меньше чем на две камеры</span></div>
+          <div class="foot"><a class="more stub" href="#">Подробнее<svg aria-hidden="true"><use href="#chev"></use></svg></a></div>
+        </article>
+        <article class="card">
+          <h3>Средняя скорость машин на внутренних дорогах</h3>
+          <p>AutoTRASSIR-200 AvgSpeed считает среднюю скорость машин на участке внутренней дороги и строит отчёты. Для штрафов за превышение скорости модуль не подходит: это не официальный измерительный прибор.</p>
+          <div class="mod"><span class="nm">AutoTRASSIR-200 AvgSpeed</span><span class="pr">нужен AutoTRASSIR-200 не меньше чем на две камеры</span></div>
+          <div class="foot"><a class="more stub" href="#">Подробнее<svg aria-hidden="true"><use href="#chev"></use></svg></a></div>
+        </article>
+      </div>
+
+      <div class="cards" role="tabpanel" id="p-hse" aria-labelledby="t-hse" hidden>
+        <article class="card">
+          <h3>Сигнал о человеке без каски или жилета</h3>
+          <p>Hardhat Detector замечает человека без защитной каски, Wear Detector — без сигнального жилета. Сигнал приходит оператору, на электронную почту или в Telegram, а кадр сохраняется как доказательство нарушения.</p>
+          <div class="mod"><span class="nm">TRASSIR Hardhat Detector</span><span class="nm">TRASSIR Wear Detector</span></div>
+          <div class="foot"><a class="more" href="https://trassir.ru/products/programmnoe_obespechenie_trassir/trassir_videoanalitika/trassir_hardhat_detector/" target="_blank" rel="noopener">Подробнее<svg aria-hidden="true"><use href="#chev"></use></svg></a></div>
+        </article>
+        <article class="card">
+          <h3>Каски и жилеты в большом цехе проверяет поворотная камера</h3>
+          <p>Обзорная камера находит людей, поворотная приближает каждого и проверяет каску или жилет. Подходит для больших цехов с высокими потолками.</p>
+          <div class="mod"><span class="nm">TRASSIR ActiveDome+ Hardhat PTZ</span><span class="nm">TRASSIR ActiveDome+ Wear PTZ</span><span class="pr">Лицензия на пару камер: обзорную и поворотную</span></div>
+          <div class="foot"><a class="more stub" href="#">Подробнее<svg aria-hidden="true"><use href="#chev"></use></svg></a></div>
+        </article>
+        <article class="card">
+          <h3>Сигнал, когда сотрудник надолго ушёл с рабочего места</h3>
+          <p>В Workplace Detector задают рабочую зону, график и допустимое время отсутствия. Если сотрудника нет дольше допустимого, приходит сигнал. В отчёте видно, сколько времени люди провели на местах и как часто уходили.</p>
+          <div class="mod"><span class="nm">TRASSIR Workplace Detector</span></div>
+          <div class="foot"><a class="more stub" href="#">Подробнее<svg aria-hidden="true"><use href="#chev"></use></svg></a></div>
+        </article>
+      </div>
+
+      <div class="cards" role="tabpanel" id="p-ret" aria-labelledby="t-ret" hidden>
+        <article class="card">
+          <h3>Подозрительные операции на кассе — с видео</h3>
+          <p>ActivePOS проверяет операции на кассе по правилам, которые задаёт магазин. Если операция нарушает правило, оператор получает короткое видео этого момента. Спор с покупателем разбирают по записи, привязанной к чеку.</p>
+          <div class="mod"><span class="nm">TRASSIR ActivePOS</span><span class="pr">для касс с программой SetRetail — отдельная лицензия</span></div>
+          <div class="foot"><a class="more stub" href="#">Подробнее<svg aria-hidden="true"><use href="#chev"></use></svg></a></div>
+        </article>
+        <article class="card">
+          <h3>Видно, какой взвешенный товар не дошёл до кассы</h3>
+          <p>ActivePOS Weight сравнивает данные весов в торговом зале с чеками. Если взвешенный товар не пробили на кассе, он попадает в отчёт: название, вес, время и ссылка на видео.</p>
+          <div class="mod"><span class="nm">TRASSIR ActivePOS Weight</span><span class="pr">нужен ActivePOS на кассах и на весах</span></div>
+          <div class="foot"><a class="more stub" href="#">Подробнее<svg aria-hidden="true"><use href="#chev"></use></svg></a></div>
+        </article>
+        <article class="card">
+          <h3>Администратор узнаёт, что очередь выросла</h3>
+          <p>Queue Detector считает людей в очереди и сообщает администратору, когда их больше заданного числа. Если подключён ActivePOS, Queue Detector учитывает, сколько касс открыто. Сотрудников в форме определённого цвета он не считает. Queue Monitor показывает покупателям длину очередей на экранах у касс.</p>
+          <div class="mod"><span class="nm">TRASSIR Queue Detector</span><span class="nm">TRASSIR Queue Monitor</span></div>
+          <div class="foot"><a class="more stub" href="#">Подробнее<svg aria-hidden="true"><use href="#chev"></use></svg></a></div>
+        </article>
+        <article class="card">
+          <h3>Сотрудник получает сигнал о пустой полке</h3>
+          <p>Shelf Detector сообщает сотрудникам, когда пустого места на полке становится больше заданного. Отчёт показывает, как менялось заполнение полок за выбранный период.</p>
+          <div class="mod"><span class="nm">TRASSIR Shelf Detector</span></div>
+          <div class="foot"><a class="more stub" href="#">Подробнее<svg aria-hidden="true"><use href="#chev"></use></svg></a></div>
+        </article>
+        <article class="card">
+          <h3>Сколько людей пришло и куда они идут в зале</h3>
+          <p>Neuro Counter считает людей и машины, которые пересекли заданную линию или зону, и строит отчёты за выбранные периоды. Heat Map on Map показывает на плане зала, где посетители задерживаются и куда идут, а сотрудников в форме определённого цвета не учитывает.</p>
+          <div class="mod"><span class="nm">TRASSIR Neuro Counter</span><span class="nm">TRASSIR Heat Map on Map</span></div>
+          <div class="foot"><a class="more stub" href="#">Подробнее<svg aria-hidden="true"><use href="#chev"></use></svg></a></div>
+        </article>
+        <article class="card">
+          <h3>Сколько покупателей осталось без внимания продавца</h3>
+          <p>Staff Tracker показывает, хватает ли продавцов в зонах обслуживания, сколько покупателей обслужили, сколько осталось без внимания и как быстро продавец подходил. Продавцов модуль узнаёт по цвету формы.</p>
+          <div class="mod"><span class="nm">TRASSIR Staff Tracker</span></div>
+          <div class="foot"><a class="more stub" href="#">Подробнее<svg aria-hidden="true"><use href="#chev"></use></svg></a></div>
+        </article>
+      </div>
+
+      <div class="cards" role="tabpanel" id="p-wh" aria-labelledby="t-wh" hidden>
+        <article class="card">
+          <h3>Видео по номеру складского документа</h3>
+          <p>ActiveStock связывает операции складской программы с видео. Оператор вводит номер документа и видит записи только с тех камер, которые снимали товар из этого документа. Пропажу или повреждение товара разбирают, не просматривая весь архив.</p>
+          <div class="mod"><span class="nm">TRASSIR ActiveStock</span></div>
+          <div class="foot"><a class="more stub" href="#">Подробнее<svg aria-hidden="true"><use href="#chev"></use></svg></a></div>
+        </article>
+        <article class="card">
+          <h3>Учёт поддонов и заготовок по наклеенным меткам</h3>
+          <p>На поддон или деталь наклеивают метку ArUco — квадратный чёрно-белый код. ArUco Detector распознаёт метку и записывает её номер в журнал. Такие метки камера читает с большего расстояния, чем QR-коды и штрихкоды.</p>
+          <div class="mod"><span class="nm">TRASSIR ArUco Detector</span></div>
+          <div class="foot"><a class="more stub" href="#">Подробнее<svg aria-hidden="true"><use href="#chev"></use></svg></a></div>
+        </article>
+        <article class="card">
+          <h3>Конвейер сам останавливается, когда отгрузили нужное количество</h3>
+          <p>Bag Counter считает мешки и ящики на ленте конвейера. Оператор вводит, сколько нужно отгрузить. Когда счёт дойдёт до этого числа, конвейер остановится. Программа для связи с конвейером входит в комплект.</p>
+          <div class="mod"><span class="nm">TRASSIR Bag Counter</span></div>
+          <div class="foot"><a class="more stub" href="#">Подробнее<svg aria-hidden="true"><use href="#chev"></use></svg></a></div>
+        </article>
+      </div>
+
+      <div class="cards" role="tabpanel" id="p-arc" aria-labelledby="t-arc" hidden>
+        <article class="card">
+          <h3>Нужный момент в архиве без просмотра записи целиком</h3>
+          <p>Оператор выделяет часть кадра, а ActiveSearch показывает в видеоархиве все моменты, когда там было движение.</p>
+          <div class="mod"><span class="nm">TRASSIR ActiveSearch</span></div>
+          <div class="foot"><a class="more stub" href="#">Подробнее<svg aria-hidden="true"><use href="#chev"></use></svg></a></div>
+        </article>
+        <article class="card">
+          <h3>Несколько моментов из архива на одном экране</h3>
+          <p>MultiSearch показывает на одном экране сразу несколько моментов из разного времени — например, все случаи движения в выбранной части кадра.</p>
+          <div class="mod"><span class="nm">TRASSIR MultiSearch</span></div>
+          <div class="foot"><a class="more stub" href="#">Подробнее<svg aria-hidden="true"><use href="#chev"></use></svg></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Как работает автоматизация -->
+  <section class="section tint" id="how" aria-labelledby="how-t" data-site-block="">
+    <div class="container" data-site-inner="">
+      <h2 class="section-title" id="how-t">Как работает автоматизация</h2>
+      <p class="lead">Пример: склад закрыт, зона под охраной. Всё, кроме решения, система делает сама.</p>
+      <ol class="steps">
+        <li class="step"><div class="step-n">01</div><h3>В кадре человек</h3><p>Neuro Detector замечает его у стеллажей</p></li>
+        <li class="step"><div class="step-n">02</div><h3>Склад закрыт — значит, это нарушение</h3><p>Правило задаёт администратор: какая зона охраняется и в какие часы</p></li>
+        <li class="step hot"><div class="step-n">03</div><h3>Сирена и сообщение охраннику</h3><p>Сирена включается, кадр уходит в Telegram без участия человека</p></li>
+        <li class="step"><div class="step-n">04</div><h3>Оператор получает карточку тревоги</h3><p>В TRASSIR PSIM: видео с ближайших камер, карта объекта и инструкция, что делать</p></li>
+        <li class="step"><div class="step-n">05</div><h3>Руководитель видит отчёт</h3><p>Кто, когда и как обработал тревогу</p></li>
+      </ol>
+      <p class="steps-note">Человек не следит за экранами: он принимает решение по готовой карточке тревоги.</p>
+
+      <div class="psim">
+        <div>
+          <h3>TRASSIR PSIM — все системы безопасности в одном окне</h3>
+          <p>PSIM собирает в одном интерфейсе видеонаблюдение, контроль доступа и охранно-пожарную сигнализацию. Тревоги идут по приоритету, у каждой есть видео с ближайших камер, карта объекта и инструкция для оператора.</p>
+          <p class="psim-int">Подключаются системы контроля доступа TRASSIR, Sigur, PERCo, Bolid, Suprema и охранно-пожарные системы Bolid, Bosch, Stemax.</p>
+          <a class="btn btn-empty" href="https://solutions.trassir.ru/psim/" target="_blank" rel="noopener">Подробнее о PSIM<svg aria-hidden="true"><use href="#chev"></use></svg></a>
+        </div>
+        <div class="incident" role="img" aria-label="Схема: карточка тревоги в TRASSIR PSIM">
+          <div class="inc-head"><span class="event-kind">Тревога</span><span class="inc-prio">Высокий приоритет</span></div>
+          <b>Склад 2 · зона «Стеллажи»</b>
+          <p class="inc-meta">22:14 · Neuro Detector · камеры 3 и 4</p>
+          <div class="inc-video">
+            <div class="frame-scene"></div><div class="frame-grid"></div>
+            <div class="bbox" style="left:40%;top:30%;width:13%;height:56%"><span class="bbox-tag">Человек</span><svg viewbox="0 0 40 90" preserveaspectratio="xMidYMax meet" aria-hidden="true"><use href="#person"></use></svg></div>
+            <span class="inc-cam">Камера 3</span>
+          </div>
+          <ol class="inc-steps"><li>Посмотреть видео с камер 3 и 4</li><li>Вызвать группу реагирования</li><li>Отметить, чем закончилась тревога</li></ol>
+          <p class="inc-foot">Инструкцию для каждого типа тревоги задаёт администратор</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5. Экосистема TRASSIR -->
+  <section class="hv-ecosystem ecosystem section" aria-labelledby="why-t" id="why" data-site-block=""><div class="container" data-site-inner=""><p class="section-label">Больше, чем камеры</p><h2 id="why-t">Экосистема TRASSIR</h2><div class="ecosystem-grid"><div class="ecosystem-map" aria-label="Экосистема продуктов TRASSIR"><div class="eco-stage"><svg class="eco-connectors" viewbox="0 0 1000 620" preserveaspectratio="none" aria-hidden="true" focusable="false"><g fill="none" stroke="#becfdd" stroke-width="1.5"><path d="M500 310 L160 99.2"></path><path d="M500 310 L500 99.2"></path><path d="M500 310 L840 99.2"></path><path d="M500 310 L160 310"></path><path d="M500 310 L840 310"></path><path d="M500 310 L160 520.8"></path><path d="M500 310 L500 520.8"></path><path d="M500 310 L840 520.8"></path></g></svg><div class="eco-node eco-cameras" href="../cameras/index.html" data-prototype-card="true"><span class=" proto-media" data-image-source="/ui/home-v2-assets/camera.webp" data-image-index="2"><span class="proto-media-description">Камера видеонаблюдения TRASSIR</span><span class="proto-media-origin">Источник не установлен</span></span><span>Камеры видеонаблюдения</span><a href="../cameras/index.html" class="proto-card-link">Камеры видеонаблюдения</a></div><div class="eco-node eco-recorders" href="../recorders/index.html" data-prototype-card="true"><span class=" proto-media" data-image-source="/ui/home-v2-assets/recorder.webp" data-image-index="3"><span class="proto-media-description">Видеорегистратор TRASSIR NeuroStation</span><span class="proto-media-origin">Каталог DSSL / TRASSIR</span><a href="https://www.dssl.ru/products/trassir-neurostation-9800r-128-ip-videoregistrator/" target="_blank" rel="noopener noreferrer" class="proto-source-link">Источник ↗</a><span class="proto-media-processing">Обработка: Сохранено в WebP.</span></span><span>Видеорегистраторы</span><a href="../recorders/index.html" class="proto-card-link">Видеорегистраторы</a></div><div class="eco-node eco-skud" href="../skud/index.html" data-prototype-card="true"><span class=" proto-media" data-image-source="/ui/home-v2-assets/access.webp" data-image-index="4"><span class="proto-media-description">Контроллер TRASSIR</span><span class="proto-media-origin">Каталог DSSL / TRASSIR</span><a href="https://trassir.ru/products/sistemy_kontrolya_dostupa_skud/tr_c481/" target="_blank" rel="noopener noreferrer" class="proto-source-link">Источник ↗</a><span class="proto-media-processing">Обработка: Сохранено в WebP.</span></span><span>СКУД</span><a href="../skud/index.html" class="proto-card-link">СКУД</a></div><div class="eco-node eco-network" href="../network/index.html" data-prototype-card="true"><span class=" proto-media" data-image-source="/ui/home-v2-assets/switch.webp" data-image-index="5"><span class="proto-media-description">Коммерческие коммутаторы TRASSIR</span><span class="proto-media-origin">Каталог DSSL / TRASSIR</span><a href="https://trassir.ru/products/setevoe_i_kabelnoe_oborudovanie/ethernet_poe/kommutatory_s_poe/tr_ns24102s_120_8poe/" target="_blank" rel="noopener noreferrer" class="proto-source-link">Источник ↗</a><span class="proto-media-processing">Обработка: Сохранено в WebP.</span></span><span>Сетевое оборудование</span><a href="../network/index.html" class="proto-card-link">Сетевое оборудование</a></div><div class="eco-node eco-vms" href="../vms/index.html" data-prototype-card="true"><span class=" proto-media" data-image-source="/ui/home-v2-assets/vms.webp" data-image-index="6"><span class="proto-media-description">Интерфейс системы видеонаблюдения TRASSIR VMS</span><span class="proto-media-origin">Другой сайт — TRASSIR</span><a href="https://solutions.trassir.ru/vms-new" target="_blank" rel="noopener noreferrer" class="proto-source-link">Источник ↗</a><span class="proto-media-processing">Обработка: Сохранено в WebP.</span></span><span>Система управления видеонаблюдением (VMS)</span><a href="../vms/index.html" class="proto-card-link">Система управления видеонаблюдением (VMS)</a></div><div class="eco-node eco-psim" href="../psim/index.html" data-prototype-card="true"><span class=" proto-media" data-image-source="/ui/home-v2-assets/psim.webp" data-image-index="7"><span class="proto-media-description">Центр управления тревогами TRASSIR PSIM</span><span class="proto-media-origin">Другой сайт — TRASSIR</span><a href="https://solutions.trassir.ru/psim" target="_blank" rel="noopener noreferrer" class="proto-source-link">Источник ↗</a><span class="proto-media-processing">Обработка: Сохранено в WebP.</span></span><span>Центр управления тревогами (TRASSIR PSIM)</span><a href="../psim/index.html" class="proto-card-link">Центр управления тревогами (TRASSIR PSIM)</a></div><div class="eco-node eco-cms" href="../cms/index.html" data-prototype-card="true"><span class=" proto-media" data-image-source="/ui/home-v2-assets/cms.webp" data-image-index="8"><span class="proto-media-description">Мониторинг системы видеонаблюдения с TRASSIR CMS</span><span class="proto-media-origin">Источник не установлен</span></span><span>Мониторинг системы видеонаблюдения (TRASSIR CMS)</span><a href="../cms/index.html" class="proto-card-link">Мониторинг системы видеонаблюдения (TRASSIR CMS)</a></div><div class="eco-node eco-analytics" href="index.html" data-prototype-card="true"><span class=" proto-media" data-image-source="/ui/home-v2-assets/analytics.webp" data-image-index="9"><span class="proto-media-description">Видеоаналитика</span><span class="proto-media-origin">Источник не установлен</span></span><span>Видеоаналитика</span><a href="index.html" class="proto-card-link">Видеоаналитика</a></div><div class="eco-node eco-cloud" href="../cloud/index.html" data-prototype-card="true"><span class=" proto-media" data-image-source="/ui/home-v2-assets/cloud.webp" data-image-index="10"><span class="proto-media-description">Интерфейс личного кабинета TRASSIR Cloud со списком камер</span><span class="proto-media-origin">Другой сайт — TRASSIR</span><a href="https://storage.trassir.com/manual/ru/cloud-view.html" target="_blank" rel="noopener noreferrer" class="proto-source-link">Источник ↗</a><span class="proto-media-processing">Обработка: Сохранено в WebP.</span></span><span>Облако и сервисы</span><a href="../cloud/index.html" class="proto-card-link">Облако и сервисы</a></div></div></div></div><div class="hv-growth"><h3>Развивайте систему под свои задачи</h3><div class="hv-growth-points"><div class="hv-growth-item"><h4>Устройства, модули и объекты</h4><p><span class="hv-icon" aria-hidden="true"><svg class="hv-line-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="14" height="14" rx="2"></rect><path d="M14 18h8m-4-4v8M7 7h6M7 11h4"></path></svg></span><span class="hv-icon-text">Подключайте новые устройства и аналитические модули, настраивайте сценарии автоматизации и объединяйте объекты по мере роста бизнеса.</span></p></div><div class="hv-growth-item"><ul class="hv-hosting-options" aria-label="Варианты размещения"><li>Локально</li><li>Частное облако</li><li>Публичное облако</li></ul><p><span class="hv-icon" aria-hidden="true"><svg class="hv-line-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 10H6a4 4 0 1 1 1-7 5 5 0 0 1 9 1 3 3 0 0 1 3 5"></path><rect x="10" y="12" width="11" height="9" rx="1.5"></rect><path d="M10 16.5h11M13 14.5h.01M13 18.5h.01"></path></svg></span><span class="hv-icon-text">Варианты размещения: локально, в частном или публичном облаке — с учётом требований к хранению данных и удалённому доступу.</span></p></div></div></div></div></section>
+
+  <!-- 7. Если нужного детектора нет -->
+  <section class="section" id="custom" aria-labelledby="custom-t" data-site-block="">
+    <div class="container custom">
+      <div>
+        <p class="eyebrow">лаборатория TRASSIR</p>
+        <h2 class="section-title" id="custom-t">Если нужного детектора нет</h2>
+        <p>Когда задачу не решает ни один модуль из каталога, Лаборатория TRASSIR может сделать новый детектор под объект заказчика. Так появился детектор разлива нефти и нефтепродуктов: он находит тёмные маслянистые пятна на улице и в помещении. Его можно проверить в Live Demo. По запросу Лаборатория оценит, можно ли сделать такой детектор, за какой срок и во что он обойдётся.</p>
+        <a class="btn" href="#form" data-topic="other">Обсудить задачу<svg aria-hidden="true"><use href="#chev"></use></svg></a>
+      </div>
+      <div class="frame" role="img" aria-label="Схема: детектор нашёл пятно нефтепродукта на площадке">
+        <div class="frame-scene day"></div>
+        <div class="frame-grid"></div>
+        <div class="frame-hud">Камера 12 · Производственная площадка</div>
+        <svg class="spill" viewbox="0 0 200 80" preserveaspectratio="none" aria-hidden="true"><path d="M18 40c-6-16 14-30 40-28 18 1 26-10 48-8 30 3 60 8 74 26 10 13-2 28-26 30-20 2-30 12-56 10-22-2-30-8-48-8-18 0-26-8-32-22z" fill="#1B1D21"></path><path d="M60 26c18-4 40-2 52 4" stroke="rgba(160,190,230,.35)" stroke-width="3" fill="none" stroke-linecap="round"></path></svg>
+        <div class="bbox" style="left:28%;top:52%;width:38%;height:32%"><span class="bbox-tag">Пятно нефтепродукта</span></div>
+        <div class="frame-ts">08.10.2026  11:05:52</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Live Demo -->
+  <div class="container" id="demo">
+    <section class="demo" aria-labelledby="demo-t" data-site-block="">
+      <h2 class="section-title" id="demo-t">Протестируйте на своем видео</h2>
+      <p class="lead demo-lead">Live Demo — сервис TRASSIR, где можно проверить детекторы на своей записи.</p>
+      <div class="demo-grid">
+        <div class="demo-step"><div class="step-n">01</div><p>Загрузите запись со своей камеры</p></div>
+        <div class="demo-step"><div class="step-n">02</div><p>Мы обработаем её выбранными детекторами, на это уходит 24 часа</p></div>
+        <div class="demo-step"><div class="step-n">03</div><p>Посмотрите, как детекторы сработали на вашей записи</p></div>
+      </div>
+      <ul class="chips" aria-label="Детекторы в Live Demo">
+        <li><label class="detector-chip"><input type="checkbox" name="detectors" value="Люди и транспорт"><span>Люди и транспорт</span></label></li>
+        <li><label class="detector-chip"><input type="checkbox" name="detectors" value="Подсчёт посетителей"><span>Подсчёт посетителей</span></label></li>
+        <li><label class="detector-chip"><input type="checkbox" name="detectors" value="Номера автомобилей"><span>Номера автомобилей</span></label></li>
+        <li><label class="detector-chip"><input type="checkbox" name="detectors" value="Огонь и дым"><span>Огонь и дым</span></label></li>
+        <li><label class="detector-chip"><input type="checkbox" name="detectors" value="Распознавание лиц"><span>Распознавание лиц</span></label></li>
+        <li><label class="detector-chip"><input type="checkbox" name="detectors" value="Нефтяные пятна"><span>Нефтяные пятна</span></label></li>
+        <li><label class="detector-chip"><input type="checkbox" name="detectors" value="Скопление людей"><span>Скопление людей</span></label></li>
+        <li><label class="detector-chip"><input type="checkbox" name="detectors" value="Оставленные предметы"><span>Оставленные предметы</span></label></li>
+        <li><label class="detector-chip"><input type="checkbox" name="detectors" value="Рабочее место"><span>Рабочее место</span></label></li>
+        <li><label class="detector-chip"><input type="checkbox" name="detectors" value="Очередь"><span>Очередь</span></label></li>
+        <li><label class="detector-chip"><input type="checkbox" name="detectors" value="Спецодежда"><span>Спецодежда</span></label></li>
+        <li><label class="detector-chip"><input type="checkbox" name="detectors" value="Каски"><span>Каски</span></label></li>
+      </ul>
+      <a class="btn" href="https://trassir.ru/live-demo/" target="_blank" rel="noopener">Загрузить видео<svg aria-hidden="true"><use href="#chev"></use></svg></a>
+    </section>
+  </div>
+
+  <!-- 9. Отрасли -->
+  <section class="section" id="industries" aria-labelledby="ind-t" data-site-block="">
+    <div class="container" data-site-inner="">
+      <h2 class="section-title" id="ind-t">Видеоаналитика в вашей отрасли</h2>
+      <div class="industry-grid uniform-industries">
+        <div class="industry-link" href="../../decision/videoanalitika-dlya-predpriyatiy-i-promyshlennykh-obektov/index.html" data-prototype-card="true"><span class=" proto-media" data-image-source="/assets/d19a73595a0e98eabf45.jpg" data-image-index="11"><span class="proto-media-description">Видеонаблюдение для производства и предприятия</span><span class="proto-media-origin">Другой сайт — TRASSIR</span><a href="https://trassir.ru/upload/iblock/1e9/y3wa06vmhze8pfmh66g4vvfp54iali9c/prom.jpg" target="_blank" rel="noopener noreferrer" class="proto-source-link">Источник ↗</a></span><h3>Производство и предприятия</h3><a href="../../decision/videoanalitika-dlya-predpriyatiy-i-promyshlennykh-obektov/index.html" class="proto-card-link">Открыть раздел →</a></div><div class="industry-link" href="../../decision/videoanalitika-dlya-roznichnoy-torgovli/index.html" data-prototype-card="true"><span class=" proto-media" data-image-source="/assets/4d4aa5be5c5a80cca18b.jpg" data-image-index="12"><span class="proto-media-description">Видеонаблюдение для магазина</span><span class="proto-media-origin">Другой сайт — TRASSIR</span><a href="https://trassir.ru/upload/iblock/7a3/251ny1a1ox08gcbjqs1pgvo44z8o3gp4/1280x400_shop-2.jpg" target="_blank" rel="noopener noreferrer" class="proto-source-link">Источник ↗</a></span><h3>Магазины</h3><a href="../../decision/videoanalitika-dlya-roznichnoy-torgovli/index.html" class="proto-card-link">Открыть раздел →</a></div><div class="industry-link" href="../../decision/videoanalitika-dlya-skladskoy-logistiki/index.html" data-prototype-card="true"><span class=" proto-media" data-image-source="/assets/ae0a30b435e6ffa2926b.jpg" data-image-index="13"><span class="proto-media-description">Видеоаналитика для склада (распознавание автомобильных номеров)</span><span class="proto-media-origin">Другой сайт — TRASSIR</span><a href="https://trassir.ru/upload/iblock/aaa/sklad.jpg" target="_blank" rel="noopener noreferrer" class="proto-source-link">Источник ↗</a></span><h3>Склады</h3><a href="../../decision/videoanalitika-dlya-skladskoy-logistiki/index.html" class="proto-card-link">Открыть раздел →</a></div><div class="industry-link" href="../../decision/videoanalitika-dlya-gosudarstvennykh-munitsipalnykh-obrazovatelnykh-kulturnykh-sportivnykh-i-meditsi/index.html" data-prototype-card="true"><span class=" proto-media" data-image-source="/assets/d0ffa47d31c046cbde51.jpg" data-image-index="14"><span class="proto-media-description">Видеонаблюдение для школ и муниципального сектора</span><span class="proto-media-origin">Другой сайт — TRASSIR</span><a href="https://trassir.ru/upload/iblock/b9c/gos.jpg" target="_blank" rel="noopener noreferrer" class="proto-source-link">Источник ↗</a></span><h3>Школы, больницы, госучреждения</h3><a href="../../decision/videoanalitika-dlya-gosudarstvennykh-munitsipalnykh-obrazovatelnykh-kulturnykh-sportivnykh-i-meditsi/index.html" class="proto-card-link">Открыть раздел →</a></div><div class="industry-link" href="../../decision/videoanalitika-dlya-bankov-i-finansovogo-sektora/index.html" data-prototype-card="true"><span class=" proto-media" data-image-source="/assets/6cdf2d8ce3065d6b2179.jpg" data-image-index="15"><span class="proto-media-description">Охранное видеонаблюдение в банках</span><span class="proto-media-origin">Другой сайт — TRASSIR</span><a href="https://trassir.ru/upload/iblock/b7e/m2c5satvc6glyc5p49hos74q29usnrek/bank.jpg" target="_blank" rel="noopener noreferrer" class="proto-source-link">Источник ↗</a></span><h3>Банки и финансовый сектор</h3><a href="../../decision/videoanalitika-dlya-bankov-i-finansovogo-sektora/index.html" class="proto-card-link">Открыть раздел →</a></div><div class="industry-link" href="../../decision/videoanalitika-dlya-restoranov-i-kafe/index.html" data-prototype-card="true"><span class=" proto-media" data-image-source="/assets/e011c7ece78b13350221.jpg" data-image-index="16"><span class="proto-media-description">Интерьер ресторана</span><span class="proto-media-origin">Другой сайт — TRASSIR</span><a href="https://trassir.ru/upload/iblock/ef7/6r9y48vwoj893lmnbs3j2kicjx09blgt/kafe.jpg" target="_blank" rel="noopener noreferrer" class="proto-source-link">Источник ↗</a></span><h3>Рестораны и кафе</h3><a href="../../decision/videoanalitika-dlya-restoranov-i-kafe/index.html" class="proto-card-link">Открыть раздел →</a></div><div class="industry-link" href="https://trassir.ru/decision/videoanalitika-dlya-parkinga/" data-prototype-card="true"><span class=" proto-media" data-image-source="/ui/videoanalytics-assets/parking.jpg" data-image-index="17"><span class="proto-media-description">Автомобильный въезд со шлагбаумом</span><span class="proto-media-origin">Другой сайт — официальный сайт TRASSIR</span><a href="https://trassir.ru/decision/videoanalitika-dlya-parkinga/" target="_blank" rel="noopener noreferrer" class="proto-source-link">Источник ↗</a></span><h3>Парковки</h3><a href="https://trassir.ru/decision/videoanalitika-dlya-parkinga/" class="proto-card-link">Открыть раздел →</a></div><div class="industry-link" href="../../decision/dlya-torgovykh-tsentrov/index.html" data-prototype-card="true"><span class=" proto-media" data-image-source="/assets/81daac02584248c98a09.jpg" data-image-index="18"><span class="proto-media-description">Видеонаблюдение в ТЦ</span><span class="proto-media-origin">Другой сайт — TRASSIR</span><a href="https://trassir.ru/upload/iblock/f2b/ozcwyfffphljwykk67arz4h6q1s5svnx/1280x400_Mall-3.jpg" target="_blank" rel="noopener noreferrer" class="proto-source-link">Источник ↗</a></span><h3>Торговые центры</h3><a href="../../decision/dlya-torgovykh-tsentrov/index.html" class="proto-card-link">Открыть раздел →</a></div><div class="industry-link" href="../../decision/videoanalitika-dlya-gostinichnogo-biznesa/index.html" data-prototype-card="true"><span class=" proto-media" data-image-source="/assets/f9ad3938e3b92193bfc3.jpg" data-image-index="19"><span class="proto-media-description">Видеонаблюдение для гостиниц и отелей</span><span class="proto-media-origin">Другой сайт — TRASSIR</span><a href="https://trassir.ru/upload/iblock/d02/gostinitsa.jpg" target="_blank" rel="noopener noreferrer" class="proto-source-link">Источник ↗</a></span><h3>Гостиницы</h3><a href="../../decision/videoanalitika-dlya-gostinichnogo-biznesa/index.html" class="proto-card-link">Открыть раздел →</a></div><div class="industry-link" href="https://trassir.ru/decision/smart-kpp/" data-prototype-card="true"><span class=" proto-media" data-image-source="/ui/home-v2-assets/perimeter.webp" data-image-index="20"><span class="proto-media-description">Обнаружение людей и транспорта</span><span class="proto-media-origin">Источник не установлен</span></span><h3>Умный контрольно-пропускной пункт</h3><a href="https://trassir.ru/decision/smart-kpp/" class="proto-card-link">Открыть раздел →</a></div></div>
+    </div>
+  </section>
+
+  <!-- 10. Проектировщикам -->
+  <div class="container">
+    <div class="partners" data-site-block="">
+      <div>
+        <h3>Проектировщикам и монтажным организациям</h3>
+        <p>Поможем подобрать сервер под число камер и набор детекторов, а также подготовить спецификацию для проекта. Для проектировщиков есть обучение, инструменты для проектирования и консультации инженеров.</p>
+      </div>
+      <a class="btn btn-empty stub" href="#">Для проектировщиков<svg aria-hidden="true"><use href="#chev"></use></svg></a>
+    </div>
+  </div>
+
+  <!-- 11. Вопросы -->
+  <section class="section" id="faq" aria-labelledby="faq-t" data-site-block="">
+    <div class="container" data-site-inner="">
+      <h2 class="section-title" id="faq-t">Вопросы о покупке и подключении</h2>
+      <div class="faq">
+        <details><summary>Нужно ли менять камеры?<span class="pm" aria-hidden="true"></span></summary><p>Обычно нет. Аналитику включают в видеорегистраторе TRASSIR, на отдельном сервере или используют ту, что уже встроена в камеры. Подойдёт ли конкретная камера, инженер проверит по записи с неё. Проще всего загрузить запись в Live Demo.</p></details>
+        <details><summary>На чём работает аналитика?<span class="pm" aria-hidden="true"></span></summary><p>Большинство модулей работает на серверах TRASSIR NeuroStation. Один такой сервер обрабатывает видео с нескольких серверов записи — компьютеров, на которых хранится видео с камер. Детектор вторжения работает прямо в видеорегистраторах TRASSIR серии 4 (MiniNVR и Duo). Детектору вторжения ПРО нужен сервер с операционной системой TRASSIR OS 2.0 и видеокартой NVIDIA.</p></details>
+        <details><summary>Сколько стоит?<span class="pm" aria-hidden="true"></span></summary><p>Стоимость зависит от числа камер и набора модулей. Большинство модулей продаётся как лицензия на одну камеру, некоторые — на кассу, сервер или парковку. Сервер подбирают под число камер и набор детекторов. Расчёт для вашего объекта сделает партнёр или менеджер TRASSIR. Шесть модулей доступны бесплатно.</p></details>
+        <details><summary>Что входит бесплатно?<span class="pm" aria-hidden="true"></span></summary><p>Шесть модулей: ActiveSearch и MultiSearch — поиск по видеоархиву; HeatMaps — подсвечивает места, где недавно было движение; Sound Detector — сообщает, когда звук громче заданного уровня, и включает запись; Fire &amp; Smoke — простой детектор огня и дыма; Sabotage Detector — сообщает, если камеру закрыли, повернули или пропала связь. Кроме того, детектор вторжения входит в программу видеорегистраторов TRASSIR серии 4. Карта перемещений посетителей на плане зала Heat Map on Map — отдельный платный модуль.</p></details>
+        <details><summary>Можно ли попробовать до покупки?<span class="pm" aria-hidden="true"></span></summary><p>Да. Загрузите своё видео в Live Demo, обработка записи занимает 24 часа.</p></details>
+        <details><summary>Можно ли добавить аналитику в уже работающую систему TRASSIR?<span class="pm" aria-hidden="true"></span></summary><p>Да. Для большинства модулей нужны лицензии и сервер TRASSIR NeuroStation, если его ещё нет. Он будет обрабатывать видео с уже работающих серверов записи.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. Форма -->
+  <section class="selection section refined-contact solution-selection" id="form" aria-labelledby="form-t" data-site-block=""><div class="wrap selection-grid"><div><h2 id="form-t">Опишите задачу —<br>и мы подберем решение<br>под ваш проект</h2><p>От небольшой системы до сложного проекта.<br>Поможем выбрать подходящее решение.</p></div><form id="videoanalytics-request"><div class="form-grid"><label>Имя*<input name="name" autocomplete="name" required placeholder="Как к вам обращаться"></label><label>Телефон*<input name="phone" type="tel" autocomplete="tel" required placeholder="+7 (___) ___-__-__"></label><label>Отрасль<input name="industry" placeholder="Например, розничная торговля"></label><label>Email*<input name="email" type="email" autocomplete="email" required placeholder="name@company.ru"></label></div><p class="form-note">Демонстрационная форма. Данные не отправляются.</p><button class="button" type="button" id="videoanalytics-send">Подобрать оборудование <span aria-hidden="true">↗</span></button><p id="videoanalytics-status" role="status" aria-live="polite" hidden></p></form></div></section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="tr-footer-identity">
+      <div><svg class="logo" role="img" aria-label="TRASSIR"><use href="#logo-trassir"></use></svg><p class="footer-phone">+7 (495) 133-04-61</p></div>
+      </div>
+  </div>
+<nav id="site-footer-nav" aria-label="Все разделы сайта"><div class="tr-footer-grid"><div class="tr-footer-column"><section class="tr-footer-group"><h2 class="tr-footer-title"><a href="../../index.html">Главная</a></h2><ul class="tr-footer-links"><li><a href="../../home-old/index.html">Главная старая</a></li><li><a href="../../index.html">Главная v1</a></li><li><a href="../../home-v2/index.html">Главная v2</a></li></ul></section><section class="tr-footer-group"><h2 class="tr-footer-title"><a href="../../services/uslugi-dlya-proektnykh-organizatsiy/index.html">Проектным организациям</a></h2></section><section class="tr-footer-group"><h2 class="tr-footer-title"><span class="demo-disabled" aria-disabled="true" title="Страница будет добавлена позже">Скачать клиент</span></h2></section></div><div class="tr-footer-column"><section class="tr-footer-group"><h2 class="tr-footer-title">Продукты</h2><div class="tr-footer-category"><h3 class="tr-footer-subtitle">Оборудование для видеонаблюдения</h3><ul class="tr-footer-links"><li><a href="../cameras/index.html">Камеры</a></li><li><a href="../recorders/index.html">Регистраторы</a></li><li><a href="../skud/index.html">СКУД</a></li><li><a href="../network/index.html">Сетевое оборудование</a></li></ul></div><div class="tr-footer-category"><h3 class="tr-footer-subtitle">Программное обеспечение</h3><ul class="tr-footer-links"><li><a href="../vms/index.html">Система управления видеонаблюдением (VMS)</a></li><li><a href="../cms/index.html">Мониторинг систем видеонаблюдения (CMS)</a></li><li><a href="../psim/index.html">Центр управления тревогами (PSIM)</a></li><li><a href="index.html" aria-current="page">Видеоаналитика</a></li><li><a href="../cloud/index.html">Облачные технологии</a></li></ul></div></section></div><div class="tr-footer-column"><section class="tr-footer-group"><h2 class="tr-footer-title">Отраслевые решения</h2><ul class="tr-footer-links"><li><a href="../../decision/videoanalitika-dlya-roznichnoy-torgovli/index.html">Розничная торговля</a></li><li><a href="../../decision/videoanalitika-dlya-skladskoy-logistiki/index.html">Склады и логистика</a></li><li><a href="../../decision/videoanalitika-dlya-gostinichnogo-biznesa/index.html">Гостиничный бизнес</a></li><li><a href="../../decision/videoanalitika-dlya-predpriyatiy-i-promyshlennykh-obektov/index.html">Промышленность и производство</a></li><li><a href="../../decision/videoanalitika-dlya-restoranov-i-kafe/index.html">Рестораны и кафе</a></li><li><a href="../../decision/videoanalitika-dlya-bankov-i-finansovogo-sektora/index.html">Банки и финансовые организации</a></li><li><a href="../../decision/dlya-torgovykh-tsentrov/index.html">Торговые центры</a></li><li><a href="../../decision/videoanalitika-dlya-gosudarstvennykh-munitsipalnykh-obrazovatelnykh-kulturnykh-sportivnykh-i-meditsi/index.html">Государственные учреждения</a></li></ul></section></div><div class="tr-footer-column"><section class="tr-footer-group"><h2 class="tr-footer-title">Партнерам</h2><ul class="tr-footer-links"><li><a href="../../partners/partnership-program/index.html">Партнерская программа</a></li><li><a href="../../training_center/index.html">Центр обучения TRASSIR</a></li></ul></section><section class="tr-footer-group"><h2 class="tr-footer-title"><a href="../../about/index.html">О компании</a></h2><ul class="tr-footer-links"><li><a href="../../about/production/index.html">Собственное производство</a></li><li><span class="demo-disabled" aria-disabled="true" title="Страница будет добавлена позже">Контакты</span></li><li><span class="demo-disabled" aria-disabled="true" title="Страница будет добавлена позже">Новости</span></li><li><span class="demo-disabled" aria-disabled="true" title="Страница будет добавлена позже">Маркетинговые материалы</span></li></ul></section></div></div></nav><div class="wrap footer-bottom site-version-row"><span>© 2026 TRASSIR. Все права защищены.</span><span class="site-version-switch"><a href="../../../products/videoanalytics/index.html">Версия с дизайном</a></span><span>Москва, ул. Бакунинская, д. 71</span></div><details class="proto-source-register"><summary>Изображения и источники этой страницы (20)</summary><ol><li id="prototype-image-1"><strong>Логотип TRASSIR</strong><p>Другой сайт — TRASSIR</p><a href="https://trassir.ru/local/templates/trassir.ru/images/logo.svg" target="_blank" rel="noopener noreferrer">Открыть источник</a></li><li id="prototype-image-2"><strong>Камера видеонаблюдения TRASSIR</strong><p>Источник не установлен</p></li><li id="prototype-image-3"><strong>Видеорегистратор TRASSIR NeuroStation</strong><p>Каталог DSSL / TRASSIR</p><a href="https://www.dssl.ru/products/trassir-neurostation-9800r-128-ip-videoregistrator/" target="_blank" rel="noopener noreferrer">Открыть источник</a><p>Обработка: Сохранено в WebP.</p></li><li id="prototype-image-4"><strong>Контроллер TRASSIR</strong><p>Каталог DSSL / TRASSIR</p><a href="https://trassir.ru/products/sistemy_kontrolya_dostupa_skud/tr_c481/" target="_blank" rel="noopener noreferrer">Открыть источник</a><p>Обработка: Сохранено в WebP.</p></li><li id="prototype-image-5"><strong>Коммерческие коммутаторы TRASSIR</strong><p>Каталог DSSL / TRASSIR</p><a href="https://trassir.ru/products/setevoe_i_kabelnoe_oborudovanie/ethernet_poe/kommutatory_s_poe/tr_ns24102s_120_8poe/" target="_blank" rel="noopener noreferrer">Открыть источник</a><p>Обработка: Сохранено в WebP.</p></li><li id="prototype-image-6"><strong>Интерфейс системы видеонаблюдения TRASSIR VMS</strong><p>Другой сайт — TRASSIR</p><a href="https://solutions.trassir.ru/vms-new" target="_blank" rel="noopener noreferrer">Открыть источник</a><p>Обработка: Сохранено в WebP.</p></li><li id="prototype-image-7"><strong>Центр управления тревогами TRASSIR PSIM</strong><p>Другой сайт — TRASSIR</p><a href="https://solutions.trassir.ru/psim" target="_blank" rel="noopener noreferrer">Открыть источник</a><p>Обработка: Сохранено в WebP.</p></li><li id="prototype-image-8"><strong>Мониторинг системы видеонаблюдения с TRASSIR CMS</strong><p>Источник не установлен</p></li><li id="prototype-image-9"><strong>Видеоаналитика</strong><p>Источник не установлен</p></li><li id="prototype-image-10"><strong>Интерфейс личного кабинета TRASSIR Cloud со списком камер</strong><p>Другой сайт — TRASSIR</p><a href="https://storage.trassir.com/manual/ru/cloud-view.html" target="_blank" rel="noopener noreferrer">Открыть источник</a><p>Обработка: Сохранено в WebP.</p></li><li id="prototype-image-11"><strong>Видеонаблюдение для производства и предприятия</strong><p>Другой сайт — TRASSIR</p><a href="https://trassir.ru/upload/iblock/1e9/y3wa06vmhze8pfmh66g4vvfp54iali9c/prom.jpg" target="_blank" rel="noopener noreferrer">Открыть источник</a></li><li id="prototype-image-12"><strong>Видеонаблюдение для магазина</strong><p>Другой сайт — TRASSIR</p><a href="https://trassir.ru/upload/iblock/7a3/251ny1a1ox08gcbjqs1pgvo44z8o3gp4/1280x400_shop-2.jpg" target="_blank" rel="noopener noreferrer">Открыть источник</a></li><li id="prototype-image-13"><strong>Видеоаналитика для склада (распознавание автомобильных номеров)</strong><p>Другой сайт — TRASSIR</p><a href="https://trassir.ru/upload/iblock/aaa/sklad.jpg" target="_blank" rel="noopener noreferrer">Открыть источник</a></li><li id="prototype-image-14"><strong>Видеонаблюдение для школ и муниципального сектора</strong><p>Другой сайт — TRASSIR</p><a href="https://trassir.ru/upload/iblock/b9c/gos.jpg" target="_blank" rel="noopener noreferrer">Открыть источник</a></li><li id="prototype-image-15"><strong>Охранное видеонаблюдение в банках</strong><p>Другой сайт — TRASSIR</p><a href="https://trassir.ru/upload/iblock/b7e/m2c5satvc6glyc5p49hos74q29usnrek/bank.jpg" target="_blank" rel="noopener noreferrer">Открыть источник</a></li><li id="prototype-image-16"><strong>Интерьер ресторана</strong><p>Другой сайт — TRASSIR</p><a href="https://trassir.ru/upload/iblock/ef7/6r9y48vwoj893lmnbs3j2kicjx09blgt/kafe.jpg" target="_blank" rel="noopener noreferrer">Открыть источник</a></li><li id="prototype-image-17"><strong>Автомобильный въезд со шлагбаумом</strong><p>Другой сайт — официальный сайт TRASSIR</p><a href="https://trassir.ru/decision/videoanalitika-dlya-parkinga/" target="_blank" rel="noopener noreferrer">Открыть источник</a></li><li id="prototype-image-18"><strong>Видеонаблюдение в ТЦ</strong><p>Другой сайт — TRASSIR</p><a href="https://trassir.ru/upload/iblock/f2b/ozcwyfffphljwykk67arz4h6q1s5svnx/1280x400_Mall-3.jpg" target="_blank" rel="noopener noreferrer">Открыть источник</a></li><li id="prototype-image-19"><strong>Видеонаблюдение для гостиниц и отелей</strong><p>Другой сайт — TRASSIR</p><a href="https://trassir.ru/upload/iblock/d02/gostinitsa.jpg" target="_blank" rel="noopener noreferrer">Открыть источник</a></li><li id="prototype-image-20"><strong>Обнаружение людей и транспорта</strong><p>Источник не установлен</p></li></ol></details></footer>
+
+<script>
+(function(){
+  // Вкладки задач
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  function select(tab, focus){
+    tabs.forEach(function(t){
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+    tab.scrollIntoView({block:'nearest', inline:'nearest'});
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ select(t); });
+    t.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+        e.preventDefault();
+        var n = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+        select(tabs[n], true);
+      }
+    });
+  });
+
+  // Ссылки без адреса в макете никуда не ведут
+  document.querySelectorAll('a.stub').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); });
+  });
+
+  // The shared selection form is a local demo; no data leaves the page.
+  var form = document.getElementById('videoanalytics-request');
+  var showDemo = function(){
+    if (!form.reportValidity()) return;
+    var status = document.getElementById('videoanalytics-status');
+    status.hidden = false;
+    status.textContent = 'Это демонстрационная форма. Запрос не отправлен, данные не сохраняются.';
+  };
+  document.getElementById('videoanalytics-send').addEventListener('click', showDemo);
+  form.addEventListener('submit', function(e){ e.preventDefault(); showDemo(); });
+})();
+</script>
+<script src="../../../ui/prototype.js"></script></body>
+</html>

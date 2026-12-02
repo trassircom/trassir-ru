@@ -1,7 +1,8 @@
 [
   {
     "title": "Главная v1",
-    "path": "/"
+    "path": "/home-v1/",
+    "prototype_path": "/prototype/"
   },
   {
     "title": "Розничная торговля",

@@ -1,0 +1,2 @@
+.page-refined main .production-copy figure :is(img,.proto-media).production-photo-natural,
+.about-page main #production .production-copy figure :is(img,.proto-media).production-photo-natural{filter:none}

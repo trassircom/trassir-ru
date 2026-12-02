@@ -21,6 +21,10 @@
 .app footer.footer[data-footer-navigation=legacy] .footer__inner{padding-bottom:0}
 .app footer.footer[data-footer-navigation=legacy] .footer__inner .footer__logo-links .footer__logo{margin-bottom:0}
 .tr-footer-identity{display:block;padding-bottom:26px}
+footer .footer-bottom.site-version-row{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:16px;width:min(1100px,calc(100% - 64px));margin:0 auto;padding:20px 0 25px;font:14px/1.5 Arial,sans-serif}
+footer .site-version-row .site-version-switch{display:block;margin:0;flex-shrink:0;text-align:center}
+footer .site-version-switch a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){footer .footer-bottom.site-version-row{width:calc(100% - 40px);flex-direction:column;align-items:flex-start;gap:8px}footer .site-version-row>span{margin:0}footer .site-version-row .site-version-switch{text-align:left}}
 @media(max-width:900px){
  #site-footer-nav{width:calc(100% - 40px);padding:30px 0 34px}
  #site-footer-nav .tr-footer-grid{grid-template-columns:1fr 1fr;gap:32px 40px}

@@ -1,0 +1,79 @@
+/* Requested November refinements. Opt-in selectors preserve other routes. */
+:is(.home-page,.home-v2) main .eco-static .eco-stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"cameras recorders network" "skud vms cms" "cloud analytics psim";gap:28px;padding:24px;min-height:0}
+:is(.home-page,.home-v2) main .eco-static .eco-node{position:static;transform:none;width:100%;max-width:none;min-height:0;padding:20px 18px;justify-content:flex-start;gap:12px;align-self:stretch;font-size:16px}
+:is(.home-page,.home-v2) main .eco-static .eco-node img{height:60px;width:110px;flex-shrink:0}
+:is(.home-page,.home-v2) main .eco-static .eco-caption{font:400 14px/1.5 Arial,sans-serif;color:#526c80;display:block}
+:is(.home-page,.home-v2) main .eco-static .eco-vms{order:0;justify-self:stretch;background:#e8f0f6}
+:is(.home-page,.home-v2) main .eco-static .eco-vms::after{display:none}
+.eco-static .eco-cameras{grid-area:cameras}.eco-static .eco-recorders{grid-area:recorders}.eco-static .eco-network{grid-area:network}.eco-static .eco-skud{grid-area:skud}.eco-static .eco-vms{grid-area:vms}.eco-static .eco-cms{grid-area:cms}.eco-static .eco-cloud{grid-area:cloud}.eco-static .eco-analytics{grid-area:analytics}.eco-static .eco-psim{grid-area:psim}
+.home-page .hv-main .hv-ecosystem .hv-growth{margin-top:32px;padding:28px 0 0;border:0;border-top:1px solid #b4c9d9;background:transparent}
+/* Same sized image cards, shared by v1 and analytics. */
+:is(.home-page .hv-main,.videoanalytics-page main) .uniform-industries{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;grid-auto-rows:1fr}
+:is(.home-page .hv-main,.videoanalytics-page main) .uniform-industries>.industry-link:nth-child(n){display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:0;margin:0;padding:0;border:1px solid #d5e1e9;border-radius:10px;overflow:hidden;background:#fff;text-decoration:none;color:#174e79}
+:is(.home-page .hv-main,.videoanalytics-page main) .uniform-industries>.industry-link:nth-child(n) img{display:block;position:static;width:100%;height:auto;aspect-ratio:1.65;object-fit:cover;border-radius:0;filter:none}
+:is(.home-page .hv-main,.videoanalytics-page main) .uniform-industries>.industry-link:nth-child(n) h3{font:600 18px/1.4 Arial,sans-serif;letter-spacing:normal;margin:0;padding:18px;color:#174e79;text-transform:none;text-wrap:wrap}
+:is(.home-page .hv-main,.videoanalytics-page main) .uniform-industries>.industry-link>svg{display:none}
+:is(.home-page .hv-main,.videoanalytics-page main) .uniform-industries>.industry-link:is(:hover,:focus-visible){border-color:#174e79}
+.home-v2 main .v2-industries{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:20px}
+.home-v2 main .v2-industries>a:nth-child(n){grid-column:auto;min-height:300px;padding:20px}
+.home-v2 main .v2-industries>a:nth-child(n) h3{font-size:21px;line-height:1.3}
+.home-v2 main .v2-industries p{font-size:15px}
+.home-v2 main .v2-task-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.home-v2 main .v2-task-cards article{border:1px solid #d5e1e9;border-radius:12px;overflow:hidden;padding:0 24px 26px;background:white}
+.home-v2 main .v2-task-cards figure{margin:0 -24px 24px;background:#e8eff4;padding:16px;aspect-ratio:1.9}
+.home-v2 main .v2-task-cards img{width:100%;height:100%;object-fit:contain;border-radius:4px}
+.home-v2 main .v2-task-cards h3{font-size:24px;line-height:1.3;margin:0 0 12px}
+.home-v2 main .v2-task-cards h4{font-size:17px;line-height:1.45;margin:0 0 10px;color:#174e79}
+.home-v2 main .v2-task-cards p{font-size:16px;line-height:1.6}
+.cameras-page main .camera-features-title{font-size:24px;line-height:1.3;margin:0 auto 26px;text-transform:none}
+.cameras-page main .camera-series{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.cameras-page main .camera-series article{border:1px solid #dfe6eb;padding:24px;border-radius:8px;display:flex;flex-direction:column}
+.cameras-page main .camera-series-image{height:160px;display:flex;align-items:center;justify-content:center;margin-bottom:24px}
+.cameras-page main .camera-series-image img{width:100%;height:100%;object-fit:contain}
+.cameras-page main .camera-series h3{font-size:22px;margin:0 0 12px}
+.cameras-page main .camera-series p{font-size:16px;line-height:1.6;margin:0}
+:is(.cameras-page,.recorders-page) main .equipment-benefits{padding-block:56px}
+:is(.cameras-page,.recorders-page) main .equipment-benefits h2{font-size:32px;line-height:1.2;text-transform:none;margin-bottom:28px}
+:is(.cameras-page,.recorders-page) main .equipment-benefits .camera-ecosystem-copy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:0}
+:is(.cameras-page,.recorders-page) main .equipment-benefits article{border-top:2px solid #b4c9d9;padding-top:22px}
+:is(.cameras-page,.recorders-page) main .equipment-benefits h3{font-size:22px;line-height:1.3;margin:0 0 14px}
+.recorders-page main #series{padding-top:64px}
+.recorders-page main #types{padding-top:48px}
+:is(.cms-page,.psim-page,.cloud-page) main .product-hero-image{border:0;padding:0;margin:0;background:transparent;overflow:hidden;border-radius:12px}
+:is(.cms-page,.psim-page,.cloud-page) main .product-hero-image img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:1.5;object-fit:cover;mix-blend-mode:normal}
+.cloud-page main .cloud-hero-image img{aspect-ratio:1.3;object-fit:contain}
+@media(max-width:1050px){
+ :is(.home-page .hv-main,.videoanalytics-page main) .uniform-industries{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home-v2 main .v2-industries{grid-template-columns:repeat(2,minmax(0,1fr))}
+ :is(.home-page,.home-v2) main .eco-static .eco-stage{gap:18px;padding:18px}
+ :is(.home-page,.home-v2) main .eco-static .eco-node{padding:16px 12px}
+}
+@media(max-width:760px){
+ :is(.home-page,.home-v2) main .eco-static .eco-stage{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"vms vms" "cameras recorders" "network skud" "cms psim" "cloud analytics"}
+ :is(.home-page,.home-v2) main .eco-static .eco-vms{max-width:420px;justify-self:center}
+ .cameras-page main .camera-series{grid-template-columns:repeat(2,minmax(0,1fr))}
+ :is(.cameras-page,.recorders-page) main .equipment-benefits .camera-ecosystem-copy{grid-template-columns:1fr}
+ .home-v2 main .v2-task-cards{grid-template-columns:1fr}
+}
+@media(max-width:540px){
+ :is(.home-page,.home-v2) main .eco-static .eco-stage{grid-template-columns:1fr;grid-template-areas:"vms" "cameras" "recorders" "network" "skud" "cms" "psim" "cloud" "analytics"}
+ :is(.home-page,.home-v2) main .eco-static .eco-node{padding:20px}
+ :is(.home-page .hv-main,.videoanalytics-page main) .uniform-industries{grid-template-columns:1fr}
+ .home-v2 main .v2-industries{grid-template-columns:1fr}
+ .cameras-page main .camera-series{grid-template-columns:1fr}
+ :is(.cameras-page,.recorders-page) main .equipment-benefits{padding-block:44px}
+ :is(.cameras-page,.recorders-page) main .equipment-benefits h2{font-size:28px}
+}
+
+/* Shared product copy and fully visible SKUD task cards. */
+body .rec-hero h1{margin-bottom:20px}
+body .equipment-hero-description{font-size:18px;line-height:1.6;margin:20px 0 24px;max-width:640px}
+body .net-products article p{font-size:16px;line-height:1.6;margin:14px 0 0}
+body .sk-task-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+body .sk-task-card{padding:24px;border:1px solid #dfe6eb;border-radius:8px;background:#fff;min-width:0}
+body .sk-task-card h3{margin:22px 0 16px;font-size:23px}
+body .sk-task-card ul{margin:0;padding-left:20px;font-size:15px;line-height:1.6}
+body .sk-task-card li+li{margin-top:8px}
+body .sk-task-image{margin:0;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;overflow:hidden}
+body .sk-task-image img{display:block;width:100%;height:100%;object-fit:contain}
+@media(max-width:700px){body .sk-task-cards{grid-template-columns:1fr}body .sk-task-card{padding:20px}body .equipment-hero-description{font-size:16px}}

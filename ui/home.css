@@ -1,5 +1,5 @@
 /* Главная v1 only: Inter, the TRASSIR palette and a compact shared grid. */
-@font-face{font-family:Inter Home;src:url('home-v1-assets/inter-variable.ttf') format('truetype');font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter Home;src:url("home-v1-assets/inter-variable.ttf") format('truetype');font-style:normal;font-weight:100 900;font-display:swap}
 .home-page{--hv-blue:#050081;--hv-red:#e20000;--hv-heading:#174e79;--hv-ink:#25465f;--hv-muted:#6e8190;--hv-line:#dce6ed;--hv-soft:#f2f6f8;--hv-tint:#e8f0f6;--hv-width:1100px;--hv-gutter:64px;background:#fff;color:var(--hv-ink);font:16px/1.6 Inter Home,Inter,Arial,sans-serif}
 .home-page *{box-sizing:border-box}
 .home-page .hv-main{background:#fff;color:var(--hv-ink);font:inherit}

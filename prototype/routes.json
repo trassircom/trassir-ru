@@ -1,0 +1,152 @@
+[
+  {
+    "path": "/prototype/",
+    "design_path": "/home-v1/",
+    "images": 21,
+    "unknown_sources": 4
+  },
+  {
+    "path": "/prototype/decision/videoanalitika-dlya-roznichnoy-torgovli/",
+    "design_path": "/decision/videoanalitika-dlya-roznichnoy-torgovli/",
+    "images": 13,
+    "unknown_sources": 0
+  },
+  {
+    "path": "/prototype/decision/videoanalitika-dlya-skladskoy-logistiki/",
+    "design_path": "/decision/videoanalitika-dlya-skladskoy-logistiki/",
+    "images": 13,
+    "unknown_sources": 0
+  },
+  {
+    "path": "/prototype/decision/videoanalitika-dlya-gostinichnogo-biznesa/",
+    "design_path": "/decision/videoanalitika-dlya-gostinichnogo-biznesa/",
+    "images": 13,
+    "unknown_sources": 0
+  },
+  {
+    "path": "/prototype/decision/videoanalitika-dlya-predpriyatiy-i-promyshlennykh-obektov/",
+    "design_path": "/decision/videoanalitika-dlya-predpriyatiy-i-promyshlennykh-obektov/",
+    "images": 13,
+    "unknown_sources": 0
+  },
+  {
+    "path": "/prototype/decision/videoanalitika-dlya-restoranov-i-kafe/",
+    "design_path": "/decision/videoanalitika-dlya-restoranov-i-kafe/",
+    "images": 12,
+    "unknown_sources": 0
+  },
+  {
+    "path": "/prototype/decision/videoanalitika-dlya-bankov-i-finansovogo-sektora/",
+    "design_path": "/decision/videoanalitika-dlya-bankov-i-finansovogo-sektora/",
+    "images": 13,
+    "unknown_sources": 0
+  },
+  {
+    "path": "/prototype/decision/dlya-torgovykh-tsentrov/",
+    "design_path": "/decision/dlya-torgovykh-tsentrov/",
+    "images": 13,
+    "unknown_sources": 0
+  },
+  {
+    "path": "/prototype/decision/videoanalitika-dlya-gosudarstvennykh-munitsipalnykh-obrazovatelnykh-kulturnykh-sportivnykh-i-meditsi/",
+    "design_path": "/decision/videoanalitika-dlya-gosudarstvennykh-munitsipalnykh-obrazovatelnykh-kulturnykh-sportivnykh-i-meditsi/",
+    "images": 11,
+    "unknown_sources": 0
+  },
+  {
+    "path": "/prototype/services/uslugi-dlya-proektnykh-organizatsiy/",
+    "design_path": "/services/uslugi-dlya-proektnykh-organizatsiy/",
+    "images": 10,
+    "unknown_sources": 0
+  },
+  {
+    "path": "/prototype/training_center/",
+    "design_path": "/training_center/",
+    "images": 5,
+    "unknown_sources": 0
+  },
+  {
+    "path": "/prototype/about/",
+    "design_path": "/about/",
+    "images": 15,
+    "unknown_sources": 5
+  },
+  {
+    "path": "/prototype/products/vms/",
+    "design_path": "/products/vms/",
+    "images": 7,
+    "unknown_sources": 4
+  },
+  {
+    "path": "/prototype/products/cloud/",
+    "design_path": "/products/cloud/",
+    "images": 7,
+    "unknown_sources": 0
+  },
+  {
+    "path": "/prototype/products/psim/",
+    "design_path": "/products/psim/",
+    "images": 6,
+    "unknown_sources": 1
+  },
+  {
+    "path": "/prototype/products/videoanalytics/",
+    "design_path": "/products/videoanalytics/",
+    "images": 20,
+    "unknown_sources": 4
+  },
+  {
+    "path": "/prototype/products/cms/",
+    "design_path": "/products/cms/",
+    "images": 3,
+    "unknown_sources": 0
+  },
+  {
+    "path": "/prototype/products/skud/",
+    "design_path": "/products/skud/",
+    "images": 25,
+    "unknown_sources": 16
+  },
+  {
+    "path": "/prototype/products/network/",
+    "design_path": "/products/network/",
+    "images": 17,
+    "unknown_sources": 7
+  },
+  {
+    "path": "/prototype/products/recorders/",
+    "design_path": "/products/recorders/",
+    "images": 23,
+    "unknown_sources": 3
+  },
+  {
+    "path": "/prototype/products/cameras/",
+    "design_path": "/products/cameras/",
+    "images": 29,
+    "unknown_sources": 8
+  },
+  {
+    "path": "/prototype/home-old/",
+    "design_path": "/home-old/",
+    "images": 34,
+    "unknown_sources": 0
+  },
+  {
+    "path": "/prototype/home-v2/",
+    "design_path": "/home-v2/",
+    "images": 25,
+    "unknown_sources": 6
+  },
+  {
+    "path": "/prototype/partners/partnership-program/",
+    "design_path": "/partners/partnership-program/",
+    "images": 7,
+    "unknown_sources": 0
+  },
+  {
+    "path": "/prototype/about/production/",
+    "design_path": "/about/production/",
+    "images": 2,
+    "unknown_sources": 0
+  }
+]

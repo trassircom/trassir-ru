@@ -19,6 +19,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   });
  });
  const form=document.getElementById('v2-request');
+ if(!form)return; // Both homepages now use the shared home-request handler.
  function showDemo(){
   if(!form.reportValidity())return;
   const status=document.getElementById('v2-request-status');

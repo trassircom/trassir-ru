@@ -54,3 +54,5 @@
 .skud-page .camera-ecosystem-copy article{border-top:2px solid #b4c9d9;padding-top:22px}
 .skud-page .camera-ecosystem-copy h3{font-size:22px;line-height:1.25;margin-top:0}
 @media(max-width:700px){.skud-page .camera-ecosystem-copy{grid-template-columns:1fr;gap:24px}}
+
+.skud-page .sk-hero .button{margin-top:24px}

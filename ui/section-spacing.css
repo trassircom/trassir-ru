@@ -1,0 +1,18 @@
+/* Outer section rhythm shared by all 25 pages and both presentations. */
+:root{--site-section-space:48px}
+html body [data-site-block],html[data-prototype] body [data-site-block]{padding-top:var(--site-section-space)!important;padding-bottom:var(--site-section-space)!important;margin-top:0!important;margin-bottom:0!important;box-sizing:border-box}
+html body [data-site-shell],html body [data-site-inner]{padding-top:0!important;padding-bottom:0!important;margin-top:0!important;margin-bottom:0!important}
+html body [data-site-block]>:first-child,html body [data-site-inner]>:first-child{margin-top:0!important}
+html body [data-site-block]>:last-child,html body [data-site-inner]>:last-child{margin-bottom:0!important}
+html body :is(.rec-hero,.net-hero){padding-top:0!important;padding-bottom:32px!important}
+html body :is(.rec-features,.net-features){padding-bottom:0!important}
+html body .camera-features-block .highlights{margin-bottom:0!important;padding-bottom:0!important}
+html body .camera-features-block .camera-features-title{margin-top:0!important}
+html body .cloud-hero{padding-top:0!important}
+html body .cloud-facts{margin-bottom:0!important;padding-bottom:0!important}
+html body main>div.container.demo{padding-top:0!important;padding-bottom:0!important;margin-top:0!important;margin-bottom:0!important}
+@media(max-width:700px){:root{--site-section-space:32px}}
+/* Long industry card headings must not collide with their descriptions. */
+html body .typical-problems .problem{height:auto!important;min-height:307px}
+html body .typical-problems .problem .problem__title{height:auto!important}
+html body .typical-problems .problem .problem__inner{padding-bottom:32px!important}
